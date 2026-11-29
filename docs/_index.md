@@ -1,10 +1,10 @@
 ---
 title: Maple
-meta_desc: Use the Maple provider for Pulumi to manage Maple dashboards, alert rules, alert destinations, uptime monitors, scrape targets and API keys.
+meta_desc: Use the Maple provider for Pulumi to manage Maple dashboards, alert rules, alert destinations, uptime monitors, status pages, scrape targets and API keys.
 layout: package
 ---
 
-The Maple provider for Pulumi lets you manage [Maple](https://maple.dev) observability configuration (dashboards, alert rules and their notification destinations, uptime and heartbeat monitors, scrape targets and API keys) as part of your Pulumi programs. It talks to Maple's public [v2 API](https://maple.dev/docs/reference/api) and is built from the [Maple Terraform provider](https://registry.terraform.io/providers/MapleTechLabs/maple/latest), so both have the same resources and fields.
+The Maple provider for Pulumi lets you manage [Maple](https://maple.dev) observability configuration (dashboards, alert rules and their notification destinations, uptime and heartbeat monitors, status pages, scrape targets and API keys) as part of your Pulumi programs. It talks to Maple's public [v2 API](https://maple.dev/docs/reference/api) and is built from the [Maple Terraform provider](https://registry.terraform.io/providers/MapleTechLabs/maple/latest), so both have the same resources and fields.
 
 ## Installation
 
@@ -178,6 +178,7 @@ pulumi up
 - `maple.AlertDestination`: PagerDuty, webhook, Discord, Telegram, Google Chat, email and chat workspace channels
 - `maple.AlertRule`
 - `maple.UptimeMonitor`: HTTP, TCP, DNS and heartbeat monitors
+- `maple.StatusPage`: a public or password-protected status page, its components, theme and custom domain
 - `maple.ScrapeTarget`
 - `maple.ApiKey`
 - `maple.getIngestKeys`: reads the organization's ingest keys

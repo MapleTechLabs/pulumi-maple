@@ -52,6 +52,135 @@
             }
         }
     },
+    "types": {
+        "maple:index/StatusPageComponent:StatusPageComponent": {
+            "properties": {
+                "description": {
+                    "type": "string",
+                    "description": "Shown with the component.\n"
+                },
+                "group": {
+                    "type": "string",
+                    "description": "Heading the component is listed under.\n"
+                },
+                "id": {
+                    "type": "string",
+                    "description": "The `stc_…` component ID, for incidents posted through the API.\n"
+                },
+                "manualStatus": {
+                    "type": "string",
+                    "description": "A manual status override: \u003cspan pulumi-lang-nodejs=\"`operational`\" pulumi-lang-dotnet=\"`Operational`\" pulumi-lang-go=\"`operational`\" pulumi-lang-python=\"`operational`\" pulumi-lang-yaml=\"`operational`\" pulumi-lang-java=\"`operational`\" pulumi-lang-hcl=\"`operational`\"\u003e`operational`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`maintenance`\" pulumi-lang-dotnet=\"`Maintenance`\" pulumi-lang-go=\"`maintenance`\" pulumi-lang-python=\"`maintenance`\" pulumi-lang-yaml=\"`maintenance`\" pulumi-lang-java=\"`maintenance`\" pulumi-lang-hcl=\"`maintenance`\"\u003e`maintenance`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`degraded`\" pulumi-lang-dotnet=\"`Degraded`\" pulumi-lang-go=\"`degraded`\" pulumi-lang-python=\"`degraded`\" pulumi-lang-yaml=\"`degraded`\" pulumi-lang-java=\"`degraded`\" pulumi-lang-hcl=\"`degraded`\"\u003e`degraded`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`partialOutage`\" pulumi-lang-dotnet=\"`PartialOutage`\" pulumi-lang-go=\"`partialOutage`\" pulumi-lang-python=\"`partial_outage`\" pulumi-lang-yaml=\"`partialOutage`\" pulumi-lang-java=\"`partialOutage`\" pulumi-lang-hcl=\"`partial_outage`\"\u003e`partialOutage`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`majorOutage`\" pulumi-lang-dotnet=\"`MajorOutage`\" pulumi-lang-go=\"`majorOutage`\" pulumi-lang-python=\"`major_outage`\" pulumi-lang-yaml=\"`majorOutage`\" pulumi-lang-java=\"`majorOutage`\" pulumi-lang-hcl=\"`major_outage`\"\u003e`majorOutage`\u003c/span\u003e. Unset leaves the override as responders set it in Maple, so an apply during an incident does not undo it.\n"
+                },
+                "monitorId": {
+                    "type": "string",
+                    "description": "The uptime monitor driving its status and uptime bars, typically `maple_uptime_monitor.\u003cname\u003e.id`.\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Component name.\n"
+                },
+                "showUptime": {
+                    "type": "boolean",
+                    "description": "Whether the page shows its 90 days of uptime bars. Defaults to \u003cspan pulumi-lang-nodejs=\"`true`\" pulumi-lang-dotnet=\"`True`\" pulumi-lang-go=\"`true`\" pulumi-lang-python=\"`true`\" pulumi-lang-yaml=\"`true`\" pulumi-lang-java=\"`true`\" pulumi-lang-hcl=\"`true`\"\u003e`true`\u003c/span\u003e.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "name"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "id",
+                        "name",
+                        "showUptime"
+                    ]
+                }
+            }
+        },
+        "maple:index/StatusPageCustomDomainDnsRecord:StatusPageCustomDomainDnsRecord": {
+            "properties": {
+                "name": {
+                    "type": "string",
+                    "description": "The record name.\n"
+                },
+                "purpose": {
+                    "type": "string",
+                    "description": "\u003cspan pulumi-lang-nodejs=\"`routing`\" pulumi-lang-dotnet=\"`Routing`\" pulumi-lang-go=\"`routing`\" pulumi-lang-python=\"`routing`\" pulumi-lang-yaml=\"`routing`\" pulumi-lang-java=\"`routing`\" pulumi-lang-hcl=\"`routing`\"\u003e`routing`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`ownership`\" pulumi-lang-dotnet=\"`Ownership`\" pulumi-lang-go=\"`ownership`\" pulumi-lang-python=\"`ownership`\" pulumi-lang-yaml=\"`ownership`\" pulumi-lang-java=\"`ownership`\" pulumi-lang-hcl=\"`ownership`\"\u003e`ownership`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`certificate`\" pulumi-lang-dotnet=\"`Certificate`\" pulumi-lang-go=\"`certificate`\" pulumi-lang-python=\"`certificate`\" pulumi-lang-yaml=\"`certificate`\" pulumi-lang-java=\"`certificate`\" pulumi-lang-hcl=\"`certificate`\"\u003e`certificate`\u003c/span\u003e.\n"
+                },
+                "type": {
+                    "type": "string",
+                    "description": "`CNAME` or `TXT`.\n"
+                },
+                "value": {
+                    "type": "string",
+                    "description": "The record value.\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "name",
+                        "purpose",
+                        "type",
+                        "value"
+                    ]
+                }
+            }
+        },
+        "maple:index/StatusPageTheme:StatusPageTheme": {
+            "properties": {
+                "accent": {
+                    "type": "string",
+                    "description": "Link and highlight colour as lowercase `#rrggbb`, in every appearance. Unset uses the preset's.\n"
+                },
+                "appearance": {
+                    "type": "string",
+                    "description": "\u003cspan pulumi-lang-nodejs=\"`auto`\" pulumi-lang-dotnet=\"`Auto`\" pulumi-lang-go=\"`auto`\" pulumi-lang-python=\"`auto`\" pulumi-lang-yaml=\"`auto`\" pulumi-lang-java=\"`auto`\" pulumi-lang-hcl=\"`auto`\"\u003e`auto`\u003c/span\u003e (default) follows the visitor's setting; \u003cspan pulumi-lang-nodejs=\"`light`\" pulumi-lang-dotnet=\"`Light`\" pulumi-lang-go=\"`light`\" pulumi-lang-python=\"`light`\" pulumi-lang-yaml=\"`light`\" pulumi-lang-java=\"`light`\" pulumi-lang-hcl=\"`light`\"\u003e`light`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`dark`\" pulumi-lang-dotnet=\"`Dark`\" pulumi-lang-go=\"`dark`\" pulumi-lang-python=\"`dark`\" pulumi-lang-yaml=\"`dark`\" pulumi-lang-java=\"`dark`\" pulumi-lang-hcl=\"`dark`\"\u003e`dark`\u003c/span\u003e forces one and enables the colour overrides.\n"
+                },
+                "background": {
+                    "type": "string",
+                    "description": "Page background as lowercase `#rrggbb`. Unset uses the preset's. Applies only when \u003cspan pulumi-lang-nodejs=\"`appearance`\" pulumi-lang-dotnet=\"`Appearance`\" pulumi-lang-go=\"`appearance`\" pulumi-lang-python=\"`appearance`\" pulumi-lang-yaml=\"`appearance`\" pulumi-lang-java=\"`appearance`\" pulumi-lang-hcl=\"`appearance`\"\u003e`appearance`\u003c/span\u003e is \u003cspan pulumi-lang-nodejs=\"`light`\" pulumi-lang-dotnet=\"`Light`\" pulumi-lang-go=\"`light`\" pulumi-lang-python=\"`light`\" pulumi-lang-yaml=\"`light`\" pulumi-lang-java=\"`light`\" pulumi-lang-hcl=\"`light`\"\u003e`light`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`dark`\" pulumi-lang-dotnet=\"`Dark`\" pulumi-lang-go=\"`dark`\" pulumi-lang-python=\"`dark`\" pulumi-lang-yaml=\"`dark`\" pulumi-lang-java=\"`dark`\" pulumi-lang-hcl=\"`dark`\"\u003e`dark`\u003c/span\u003e.\n"
+                },
+                "border": {
+                    "type": "string",
+                    "description": "Border colour as lowercase `#rrggbb`. Unset uses the preset's. Applies only when \u003cspan pulumi-lang-nodejs=\"`appearance`\" pulumi-lang-dotnet=\"`Appearance`\" pulumi-lang-go=\"`appearance`\" pulumi-lang-python=\"`appearance`\" pulumi-lang-yaml=\"`appearance`\" pulumi-lang-java=\"`appearance`\" pulumi-lang-hcl=\"`appearance`\"\u003e`appearance`\u003c/span\u003e is \u003cspan pulumi-lang-nodejs=\"`light`\" pulumi-lang-dotnet=\"`Light`\" pulumi-lang-go=\"`light`\" pulumi-lang-python=\"`light`\" pulumi-lang-yaml=\"`light`\" pulumi-lang-java=\"`light`\" pulumi-lang-hcl=\"`light`\"\u003e`light`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`dark`\" pulumi-lang-dotnet=\"`Dark`\" pulumi-lang-go=\"`dark`\" pulumi-lang-python=\"`dark`\" pulumi-lang-yaml=\"`dark`\" pulumi-lang-java=\"`dark`\" pulumi-lang-hcl=\"`dark`\"\u003e`dark`\u003c/span\u003e.\n"
+                },
+                "card": {
+                    "type": "string",
+                    "description": "Card and group header background as lowercase `#rrggbb`. Unset uses the preset's. Applies only when \u003cspan pulumi-lang-nodejs=\"`appearance`\" pulumi-lang-dotnet=\"`Appearance`\" pulumi-lang-go=\"`appearance`\" pulumi-lang-python=\"`appearance`\" pulumi-lang-yaml=\"`appearance`\" pulumi-lang-java=\"`appearance`\" pulumi-lang-hcl=\"`appearance`\"\u003e`appearance`\u003c/span\u003e is \u003cspan pulumi-lang-nodejs=\"`light`\" pulumi-lang-dotnet=\"`Light`\" pulumi-lang-go=\"`light`\" pulumi-lang-python=\"`light`\" pulumi-lang-yaml=\"`light`\" pulumi-lang-java=\"`light`\" pulumi-lang-hcl=\"`light`\"\u003e`light`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`dark`\" pulumi-lang-dotnet=\"`Dark`\" pulumi-lang-go=\"`dark`\" pulumi-lang-python=\"`dark`\" pulumi-lang-yaml=\"`dark`\" pulumi-lang-java=\"`dark`\" pulumi-lang-hcl=\"`dark`\"\u003e`dark`\u003c/span\u003e.\n"
+                },
+                "font": {
+                    "type": "string",
+                    "description": "Font family: \u003cspan pulumi-lang-nodejs=\"`sans`\" pulumi-lang-dotnet=\"`Sans`\" pulumi-lang-go=\"`sans`\" pulumi-lang-python=\"`sans`\" pulumi-lang-yaml=\"`sans`\" pulumi-lang-java=\"`sans`\" pulumi-lang-hcl=\"`sans`\"\u003e`sans`\u003c/span\u003e (default), \u003cspan pulumi-lang-nodejs=\"`serif`\" pulumi-lang-dotnet=\"`Serif`\" pulumi-lang-go=\"`serif`\" pulumi-lang-python=\"`serif`\" pulumi-lang-yaml=\"`serif`\" pulumi-lang-java=\"`serif`\" pulumi-lang-hcl=\"`serif`\"\u003e`serif`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`mono`\" pulumi-lang-dotnet=\"`Mono`\" pulumi-lang-go=\"`mono`\" pulumi-lang-python=\"`mono`\" pulumi-lang-yaml=\"`mono`\" pulumi-lang-java=\"`mono`\" pulumi-lang-hcl=\"`mono`\"\u003e`mono`\u003c/span\u003e.\n"
+                },
+                "preset": {
+                    "type": "string",
+                    "description": "Base palette: \u003cspan pulumi-lang-nodejs=\"`default`\" pulumi-lang-dotnet=\"`Default`\" pulumi-lang-go=\"`default`\" pulumi-lang-python=\"`default`\" pulumi-lang-yaml=\"`default`\" pulumi-lang-java=\"`default`\" pulumi-lang-hcl=\"`default`\"\u003e`default`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`maple`\" pulumi-lang-dotnet=\"`Maple`\" pulumi-lang-go=\"`maple`\" pulumi-lang-python=\"`maple`\" pulumi-lang-yaml=\"`maple`\" pulumi-lang-java=\"`maple`\" pulumi-lang-hcl=\"`maple`\"\u003e`maple`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`mono`\" pulumi-lang-dotnet=\"`Mono`\" pulumi-lang-go=\"`mono`\" pulumi-lang-python=\"`mono`\" pulumi-lang-yaml=\"`mono`\" pulumi-lang-java=\"`mono`\" pulumi-lang-hcl=\"`mono`\"\u003e`mono`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`midnight`\" pulumi-lang-dotnet=\"`Midnight`\" pulumi-lang-go=\"`midnight`\" pulumi-lang-python=\"`midnight`\" pulumi-lang-yaml=\"`midnight`\" pulumi-lang-java=\"`midnight`\" pulumi-lang-hcl=\"`midnight`\"\u003e`midnight`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`paper`\" pulumi-lang-dotnet=\"`Paper`\" pulumi-lang-go=\"`paper`\" pulumi-lang-python=\"`paper`\" pulumi-lang-yaml=\"`paper`\" pulumi-lang-java=\"`paper`\" pulumi-lang-hcl=\"`paper`\"\u003e`paper`\u003c/span\u003e.\n"
+                },
+                "radius": {
+                    "type": "string",
+                    "description": "Corner radius: \u003cspan pulumi-lang-nodejs=\"`none`\" pulumi-lang-dotnet=\"`None`\" pulumi-lang-go=\"`none`\" pulumi-lang-python=\"`none`\" pulumi-lang-yaml=\"`none`\" pulumi-lang-java=\"`none`\" pulumi-lang-hcl=\"`none`\"\u003e`none`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`sm`\" pulumi-lang-dotnet=\"`Sm`\" pulumi-lang-go=\"`sm`\" pulumi-lang-python=\"`sm`\" pulumi-lang-yaml=\"`sm`\" pulumi-lang-java=\"`sm`\" pulumi-lang-hcl=\"`sm`\"\u003e`sm`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`md`\" pulumi-lang-dotnet=\"`Md`\" pulumi-lang-go=\"`md`\" pulumi-lang-python=\"`md`\" pulumi-lang-yaml=\"`md`\" pulumi-lang-java=\"`md`\" pulumi-lang-hcl=\"`md`\"\u003e`md`\u003c/span\u003e (default) or \u003cspan pulumi-lang-nodejs=\"`lg`\" pulumi-lang-dotnet=\"`Lg`\" pulumi-lang-go=\"`lg`\" pulumi-lang-python=\"`lg`\" pulumi-lang-yaml=\"`lg`\" pulumi-lang-java=\"`lg`\" pulumi-lang-hcl=\"`lg`\"\u003e`lg`\u003c/span\u003e.\n"
+                },
+                "text": {
+                    "type": "string",
+                    "description": "Text colour as lowercase `#rrggbb`. Unset uses the preset's. Applies only when \u003cspan pulumi-lang-nodejs=\"`appearance`\" pulumi-lang-dotnet=\"`Appearance`\" pulumi-lang-go=\"`appearance`\" pulumi-lang-python=\"`appearance`\" pulumi-lang-yaml=\"`appearance`\" pulumi-lang-java=\"`appearance`\" pulumi-lang-hcl=\"`appearance`\"\u003e`appearance`\u003c/span\u003e is \u003cspan pulumi-lang-nodejs=\"`light`\" pulumi-lang-dotnet=\"`Light`\" pulumi-lang-go=\"`light`\" pulumi-lang-python=\"`light`\" pulumi-lang-yaml=\"`light`\" pulumi-lang-java=\"`light`\" pulumi-lang-hcl=\"`light`\"\u003e`light`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`dark`\" pulumi-lang-dotnet=\"`Dark`\" pulumi-lang-go=\"`dark`\" pulumi-lang-python=\"`dark`\" pulumi-lang-yaml=\"`dark`\" pulumi-lang-java=\"`dark`\" pulumi-lang-hcl=\"`dark`\"\u003e`dark`\u003c/span\u003e.\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "appearance",
+                        "font",
+                        "preset",
+                        "radius"
+                    ]
+                }
+            }
+        }
+    },
     "provider": {
         "description": "The provider type for the maple package. By default, resources use package-wide configuration\nsettings, however an explicit `Provider` instance may be created and passed during resource\nconstruction to achieve fine-grained programmatic control over provider settings. See the\n[documentation](https://www.pulumi.com/docs/reference/programming-model/#providers) for more information.\n",
         "properties": {
@@ -1153,6 +1282,272 @@
                     "url": {
                         "type": "string",
                         "description": "The metrics endpoint to scrape.\n"
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "maple:index/statusPage:StatusPage": {
+            "description": "A public status page: its settings, theme, components, visibility, password and custom domain. Incidents are operational and not managed here. Needs an API key with the `status_pages:write` scope.\n\n## Import\n\nThe `pulumi import` command can be used, for example:\n\n```sh\n$ pulumi import maple:index/statusPage:StatusPage example \u003cid\u003e\n```\n\n",
+            "properties": {
+                "autoIncidents": {
+                    "type": "string",
+                    "description": "Whether a linked monitor going down opens a page incident: \u003cspan pulumi-lang-nodejs=\"`off`\" pulumi-lang-dotnet=\"`Off`\" pulumi-lang-go=\"`off`\" pulumi-lang-python=\"`off`\" pulumi-lang-yaml=\"`off`\" pulumi-lang-java=\"`off`\" pulumi-lang-hcl=\"`off`\"\u003e`off`\u003c/span\u003e (default), \u003cspan pulumi-lang-nodejs=\"`draft`\" pulumi-lang-dotnet=\"`Draft`\" pulumi-lang-go=\"`draft`\" pulumi-lang-python=\"`draft`\" pulumi-lang-yaml=\"`draft`\" pulumi-lang-java=\"`draft`\" pulumi-lang-hcl=\"`draft`\"\u003e`draft`\u003c/span\u003e (unpublished until you publish it) or \u003cspan pulumi-lang-nodejs=\"`publish`\" pulumi-lang-dotnet=\"`Publish`\" pulumi-lang-go=\"`publish`\" pulumi-lang-python=\"`publish`\" pulumi-lang-yaml=\"`publish`\" pulumi-lang-java=\"`publish`\" pulumi-lang-hcl=\"`publish`\"\u003e`publish`\u003c/span\u003e.\n"
+                },
+                "components": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/maple:index/StatusPageComponent:StatusPageComponent"
+                    },
+                    "description": "Every component, in display order (at most 200). Components are matched to the page's existing ones by name, so their IDs, incidents and uptime history survive edits; a renamed one is recreated, and one left out is deleted.\n"
+                },
+                "customDomain": {
+                    "type": "string",
+                    "description": "Also serve the page on this hostname, e.g. `status.acme.com`. Add the records in \u003cspan pulumi-lang-nodejs=\"`customDomainDnsRecords`\" pulumi-lang-dotnet=\"`CustomDomainDnsRecords`\" pulumi-lang-go=\"`customDomainDnsRecords`\" pulumi-lang-python=\"`custom_domain_dns_records`\" pulumi-lang-yaml=\"`customDomainDnsRecords`\" pulumi-lang-java=\"`customDomainDnsRecords`\" pulumi-lang-hcl=\"`custom_domain_dns_records`\"\u003e`customDomainDnsRecords`\u003c/span\u003e at your DNS provider. Removing it removes the domain.\n"
+                },
+                "customDomainCnameTarget": {
+                    "type": "string",
+                    "description": "The hostname to CNAME \u003cspan pulumi-lang-nodejs=\"`customDomain`\" pulumi-lang-dotnet=\"`CustomDomain`\" pulumi-lang-go=\"`customDomain`\" pulumi-lang-python=\"`custom_domain`\" pulumi-lang-yaml=\"`customDomain`\" pulumi-lang-java=\"`customDomain`\" pulumi-lang-hcl=\"`custom_domain`\"\u003e`customDomain`\u003c/span\u003e to.\n"
+                },
+                "customDomainDnsRecords": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/maple:index/StatusPageCustomDomainDnsRecord:StatusPageCustomDomainDnsRecord"
+                    },
+                    "description": "The DNS records \u003cspan pulumi-lang-nodejs=\"`customDomain`\" pulumi-lang-dotnet=\"`CustomDomain`\" pulumi-lang-go=\"`customDomain`\" pulumi-lang-python=\"`custom_domain`\" pulumi-lang-yaml=\"`customDomain`\" pulumi-lang-java=\"`customDomain`\" pulumi-lang-hcl=\"`custom_domain`\"\u003e`customDomain`\u003c/span\u003e needs: the \u003cspan pulumi-lang-nodejs=\"`routing`\" pulumi-lang-dotnet=\"`Routing`\" pulumi-lang-go=\"`routing`\" pulumi-lang-python=\"`routing`\" pulumi-lang-yaml=\"`routing`\" pulumi-lang-java=\"`routing`\" pulumi-lang-hcl=\"`routing`\"\u003e`routing`\u003c/span\u003e CNAME, and \u003cspan pulumi-lang-nodejs=\"`ownership`\" pulumi-lang-dotnet=\"`Ownership`\" pulumi-lang-go=\"`ownership`\" pulumi-lang-python=\"`ownership`\" pulumi-lang-yaml=\"`ownership`\" pulumi-lang-java=\"`ownership`\" pulumi-lang-hcl=\"`ownership`\"\u003e`ownership`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`certificate`\" pulumi-lang-dotnet=\"`Certificate`\" pulumi-lang-go=\"`certificate`\" pulumi-lang-python=\"`certificate`\" pulumi-lang-yaml=\"`certificate`\" pulumi-lang-java=\"`certificate`\" pulumi-lang-hcl=\"`certificate`\"\u003e`certificate`\u003c/span\u003e TXT records while the domain is verified.\n"
+                },
+                "description": {
+                    "type": "string",
+                    "description": "Text under the title.\n"
+                },
+                "faviconUrl": {
+                    "type": "string",
+                    "description": "The browser tab icon. An https URL, or an uploaded image as a base64 `data:image/...` URL of at most 128 KB, e.g. `\"data:image/png;base64,${filebase64(\"logo.png\")}\"`.\n"
+                },
+                "logoDarkUrl": {
+                    "type": "string",
+                    "description": "A logo shown in dark mode instead of \u003cspan pulumi-lang-nodejs=\"`logoUrl`\" pulumi-lang-dotnet=\"`LogoUrl`\" pulumi-lang-go=\"`logoUrl`\" pulumi-lang-python=\"`logo_url`\" pulumi-lang-yaml=\"`logoUrl`\" pulumi-lang-java=\"`logoUrl`\" pulumi-lang-hcl=\"`logo_url`\"\u003e`logoUrl`\u003c/span\u003e. An https URL, or an uploaded image as a base64 `data:image/...` URL of at most 128 KB, e.g. `\"data:image/png;base64,${filebase64(\"logo.png\")}\"`.\n"
+                },
+                "logoUrl": {
+                    "type": "string",
+                    "description": "The logo. An https URL, or an uploaded image as a base64 `data:image/...` URL of at most 128 KB, e.g. `\"data:image/png;base64,${filebase64(\"logo.png\")}\"`.\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Shown as the page title.\n"
+                },
+                "password": {
+                    "type": "string",
+                    "description": "The password visitors of a \u003cspan pulumi-lang-nodejs=\"`password`\" pulumi-lang-dotnet=\"`Password`\" pulumi-lang-go=\"`password`\" pulumi-lang-python=\"`password`\" pulumi-lang-yaml=\"`password`\" pulumi-lang-java=\"`password`\" pulumi-lang-hcl=\"`password`\"\u003e`password`\u003c/span\u003e page enter, 8 to 256 characters. Stored by Maple only as a hash, so Terraform cannot see it change outside Terraform. Unset removes the password, unless the page keeps \u003cspan pulumi-lang-nodejs=\"`password`\" pulumi-lang-dotnet=\"`Password`\" pulumi-lang-go=\"`password`\" pulumi-lang-python=\"`password`\" pulumi-lang-yaml=\"`password`\" pulumi-lang-java=\"`password`\" pulumi-lang-hcl=\"`password`\"\u003e`password`\u003c/span\u003e visibility set outside Terraform.\n",
+                    "secret": true
+                },
+                "privacyUrl": {
+                    "type": "string",
+                    "description": "An https link to your privacy policy, shown in the footer.\n"
+                },
+                "showPoweredBy": {
+                    "type": "boolean",
+                    "description": "Whether the page credits Maple. Defaults to \u003cspan pulumi-lang-nodejs=\"`true`\" pulumi-lang-dotnet=\"`True`\" pulumi-lang-go=\"`true`\" pulumi-lang-python=\"`true`\" pulumi-lang-yaml=\"`true`\" pulumi-lang-java=\"`true`\" pulumi-lang-hcl=\"`true`\"\u003e`true`\u003c/span\u003e.\n"
+                },
+                "slug": {
+                    "type": "string",
+                    "description": "The page's address, `/s/\u003corg key\u003e/\u003cslug\u003e` on the status domain: 3 to 48 lowercase letters, digits or inner hyphens. Unique within the organization.\n"
+                },
+                "supportUrl": {
+                    "type": "string",
+                    "description": "An https link to your support page, shown in the header.\n"
+                },
+                "termsUrl": {
+                    "type": "string",
+                    "description": "An https link to your terms of service, shown in the footer.\n"
+                },
+                "theme": {
+                    "$ref": "#/types/maple:index/StatusPageTheme:StatusPageTheme",
+                    "description": "How the page looks. Unset fields take the default theme's value. Text must reach a WCAG AA contrast of 4.5:1.\n"
+                },
+                "visibility": {
+                    "type": "string",
+                    "description": "Who can read the page: \u003cspan pulumi-lang-nodejs=\"`public`\" pulumi-lang-dotnet=\"`Public`\" pulumi-lang-go=\"`public`\" pulumi-lang-python=\"`public`\" pulumi-lang-yaml=\"`public`\" pulumi-lang-java=\"`public`\" pulumi-lang-hcl=\"`public`\"\u003e`public`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`password`\" pulumi-lang-dotnet=\"`Password`\" pulumi-lang-go=\"`password`\" pulumi-lang-python=\"`password`\" pulumi-lang-yaml=\"`password`\" pulumi-lang-java=\"`password`\" pulumi-lang-hcl=\"`password`\"\u003e`password`\u003c/span\u003e (needs \u003cspan pulumi-lang-nodejs=\"`password`\" pulumi-lang-dotnet=\"`Password`\" pulumi-lang-go=\"`password`\" pulumi-lang-python=\"`password`\" pulumi-lang-yaml=\"`password`\" pulumi-lang-java=\"`password`\" pulumi-lang-hcl=\"`password`\"\u003e`password`\u003c/span\u003e) or \u003cspan pulumi-lang-nodejs=\"`internal`\" pulumi-lang-dotnet=\"`Internal`\" pulumi-lang-go=\"`internal`\" pulumi-lang-python=\"`internal`\" pulumi-lang-yaml=\"`internal`\" pulumi-lang-java=\"`internal`\" pulumi-lang-hcl=\"`internal`\"\u003e`internal`\u003c/span\u003e (only your organization's members, in Maple; incompatible with \u003cspan pulumi-lang-nodejs=\"`customDomain`\" pulumi-lang-dotnet=\"`CustomDomain`\" pulumi-lang-go=\"`customDomain`\" pulumi-lang-python=\"`custom_domain`\" pulumi-lang-yaml=\"`customDomain`\" pulumi-lang-java=\"`customDomain`\" pulumi-lang-hcl=\"`custom_domain`\"\u003e`customDomain`\u003c/span\u003e). Unset keeps the page's visibility, \u003cspan pulumi-lang-nodejs=\"`public`\" pulumi-lang-dotnet=\"`Public`\" pulumi-lang-go=\"`public`\" pulumi-lang-python=\"`public`\" pulumi-lang-yaml=\"`public`\" pulumi-lang-java=\"`public`\" pulumi-lang-hcl=\"`public`\"\u003e`public`\u003c/span\u003e for a new page.\n"
+                },
+                "websiteUrl": {
+                    "type": "string",
+                    "description": "Your site, linked from the page.\n"
+                }
+            },
+            "required": [
+                "autoIncidents",
+                "components",
+                "customDomainCnameTarget",
+                "customDomainDnsRecords",
+                "name",
+                "showPoweredBy",
+                "slug",
+                "theme",
+                "visibility"
+            ],
+            "inputProperties": {
+                "autoIncidents": {
+                    "type": "string",
+                    "description": "Whether a linked monitor going down opens a page incident: \u003cspan pulumi-lang-nodejs=\"`off`\" pulumi-lang-dotnet=\"`Off`\" pulumi-lang-go=\"`off`\" pulumi-lang-python=\"`off`\" pulumi-lang-yaml=\"`off`\" pulumi-lang-java=\"`off`\" pulumi-lang-hcl=\"`off`\"\u003e`off`\u003c/span\u003e (default), \u003cspan pulumi-lang-nodejs=\"`draft`\" pulumi-lang-dotnet=\"`Draft`\" pulumi-lang-go=\"`draft`\" pulumi-lang-python=\"`draft`\" pulumi-lang-yaml=\"`draft`\" pulumi-lang-java=\"`draft`\" pulumi-lang-hcl=\"`draft`\"\u003e`draft`\u003c/span\u003e (unpublished until you publish it) or \u003cspan pulumi-lang-nodejs=\"`publish`\" pulumi-lang-dotnet=\"`Publish`\" pulumi-lang-go=\"`publish`\" pulumi-lang-python=\"`publish`\" pulumi-lang-yaml=\"`publish`\" pulumi-lang-java=\"`publish`\" pulumi-lang-hcl=\"`publish`\"\u003e`publish`\u003c/span\u003e.\n"
+                },
+                "components": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/maple:index/StatusPageComponent:StatusPageComponent"
+                    },
+                    "description": "Every component, in display order (at most 200). Components are matched to the page's existing ones by name, so their IDs, incidents and uptime history survive edits; a renamed one is recreated, and one left out is deleted.\n"
+                },
+                "customDomain": {
+                    "type": "string",
+                    "description": "Also serve the page on this hostname, e.g. `status.acme.com`. Add the records in \u003cspan pulumi-lang-nodejs=\"`customDomainDnsRecords`\" pulumi-lang-dotnet=\"`CustomDomainDnsRecords`\" pulumi-lang-go=\"`customDomainDnsRecords`\" pulumi-lang-python=\"`custom_domain_dns_records`\" pulumi-lang-yaml=\"`customDomainDnsRecords`\" pulumi-lang-java=\"`customDomainDnsRecords`\" pulumi-lang-hcl=\"`custom_domain_dns_records`\"\u003e`customDomainDnsRecords`\u003c/span\u003e at your DNS provider. Removing it removes the domain.\n"
+                },
+                "description": {
+                    "type": "string",
+                    "description": "Text under the title.\n"
+                },
+                "faviconUrl": {
+                    "type": "string",
+                    "description": "The browser tab icon. An https URL, or an uploaded image as a base64 `data:image/...` URL of at most 128 KB, e.g. `\"data:image/png;base64,${filebase64(\"logo.png\")}\"`.\n"
+                },
+                "logoDarkUrl": {
+                    "type": "string",
+                    "description": "A logo shown in dark mode instead of \u003cspan pulumi-lang-nodejs=\"`logoUrl`\" pulumi-lang-dotnet=\"`LogoUrl`\" pulumi-lang-go=\"`logoUrl`\" pulumi-lang-python=\"`logo_url`\" pulumi-lang-yaml=\"`logoUrl`\" pulumi-lang-java=\"`logoUrl`\" pulumi-lang-hcl=\"`logo_url`\"\u003e`logoUrl`\u003c/span\u003e. An https URL, or an uploaded image as a base64 `data:image/...` URL of at most 128 KB, e.g. `\"data:image/png;base64,${filebase64(\"logo.png\")}\"`.\n"
+                },
+                "logoUrl": {
+                    "type": "string",
+                    "description": "The logo. An https URL, or an uploaded image as a base64 `data:image/...` URL of at most 128 KB, e.g. `\"data:image/png;base64,${filebase64(\"logo.png\")}\"`.\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Shown as the page title.\n"
+                },
+                "password": {
+                    "type": "string",
+                    "description": "The password visitors of a \u003cspan pulumi-lang-nodejs=\"`password`\" pulumi-lang-dotnet=\"`Password`\" pulumi-lang-go=\"`password`\" pulumi-lang-python=\"`password`\" pulumi-lang-yaml=\"`password`\" pulumi-lang-java=\"`password`\" pulumi-lang-hcl=\"`password`\"\u003e`password`\u003c/span\u003e page enter, 8 to 256 characters. Stored by Maple only as a hash, so Terraform cannot see it change outside Terraform. Unset removes the password, unless the page keeps \u003cspan pulumi-lang-nodejs=\"`password`\" pulumi-lang-dotnet=\"`Password`\" pulumi-lang-go=\"`password`\" pulumi-lang-python=\"`password`\" pulumi-lang-yaml=\"`password`\" pulumi-lang-java=\"`password`\" pulumi-lang-hcl=\"`password`\"\u003e`password`\u003c/span\u003e visibility set outside Terraform.\n",
+                    "secret": true
+                },
+                "privacyUrl": {
+                    "type": "string",
+                    "description": "An https link to your privacy policy, shown in the footer.\n"
+                },
+                "showPoweredBy": {
+                    "type": "boolean",
+                    "description": "Whether the page credits Maple. Defaults to \u003cspan pulumi-lang-nodejs=\"`true`\" pulumi-lang-dotnet=\"`True`\" pulumi-lang-go=\"`true`\" pulumi-lang-python=\"`true`\" pulumi-lang-yaml=\"`true`\" pulumi-lang-java=\"`true`\" pulumi-lang-hcl=\"`true`\"\u003e`true`\u003c/span\u003e.\n"
+                },
+                "slug": {
+                    "type": "string",
+                    "description": "The page's address, `/s/\u003corg key\u003e/\u003cslug\u003e` on the status domain: 3 to 48 lowercase letters, digits or inner hyphens. Unique within the organization.\n"
+                },
+                "supportUrl": {
+                    "type": "string",
+                    "description": "An https link to your support page, shown in the header.\n"
+                },
+                "termsUrl": {
+                    "type": "string",
+                    "description": "An https link to your terms of service, shown in the footer.\n"
+                },
+                "theme": {
+                    "$ref": "#/types/maple:index/StatusPageTheme:StatusPageTheme",
+                    "description": "How the page looks. Unset fields take the default theme's value. Text must reach a WCAG AA contrast of 4.5:1.\n"
+                },
+                "visibility": {
+                    "type": "string",
+                    "description": "Who can read the page: \u003cspan pulumi-lang-nodejs=\"`public`\" pulumi-lang-dotnet=\"`Public`\" pulumi-lang-go=\"`public`\" pulumi-lang-python=\"`public`\" pulumi-lang-yaml=\"`public`\" pulumi-lang-java=\"`public`\" pulumi-lang-hcl=\"`public`\"\u003e`public`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`password`\" pulumi-lang-dotnet=\"`Password`\" pulumi-lang-go=\"`password`\" pulumi-lang-python=\"`password`\" pulumi-lang-yaml=\"`password`\" pulumi-lang-java=\"`password`\" pulumi-lang-hcl=\"`password`\"\u003e`password`\u003c/span\u003e (needs \u003cspan pulumi-lang-nodejs=\"`password`\" pulumi-lang-dotnet=\"`Password`\" pulumi-lang-go=\"`password`\" pulumi-lang-python=\"`password`\" pulumi-lang-yaml=\"`password`\" pulumi-lang-java=\"`password`\" pulumi-lang-hcl=\"`password`\"\u003e`password`\u003c/span\u003e) or \u003cspan pulumi-lang-nodejs=\"`internal`\" pulumi-lang-dotnet=\"`Internal`\" pulumi-lang-go=\"`internal`\" pulumi-lang-python=\"`internal`\" pulumi-lang-yaml=\"`internal`\" pulumi-lang-java=\"`internal`\" pulumi-lang-hcl=\"`internal`\"\u003e`internal`\u003c/span\u003e (only your organization's members, in Maple; incompatible with \u003cspan pulumi-lang-nodejs=\"`customDomain`\" pulumi-lang-dotnet=\"`CustomDomain`\" pulumi-lang-go=\"`customDomain`\" pulumi-lang-python=\"`custom_domain`\" pulumi-lang-yaml=\"`customDomain`\" pulumi-lang-java=\"`customDomain`\" pulumi-lang-hcl=\"`custom_domain`\"\u003e`customDomain`\u003c/span\u003e). Unset keeps the page's visibility, \u003cspan pulumi-lang-nodejs=\"`public`\" pulumi-lang-dotnet=\"`Public`\" pulumi-lang-go=\"`public`\" pulumi-lang-python=\"`public`\" pulumi-lang-yaml=\"`public`\" pulumi-lang-java=\"`public`\" pulumi-lang-hcl=\"`public`\"\u003e`public`\u003c/span\u003e for a new page.\n"
+                },
+                "websiteUrl": {
+                    "type": "string",
+                    "description": "Your site, linked from the page.\n"
+                }
+            },
+            "requiredInputs": [
+                "name",
+                "slug"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering StatusPage resources.\n",
+                "properties": {
+                    "autoIncidents": {
+                        "type": "string",
+                        "description": "Whether a linked monitor going down opens a page incident: \u003cspan pulumi-lang-nodejs=\"`off`\" pulumi-lang-dotnet=\"`Off`\" pulumi-lang-go=\"`off`\" pulumi-lang-python=\"`off`\" pulumi-lang-yaml=\"`off`\" pulumi-lang-java=\"`off`\" pulumi-lang-hcl=\"`off`\"\u003e`off`\u003c/span\u003e (default), \u003cspan pulumi-lang-nodejs=\"`draft`\" pulumi-lang-dotnet=\"`Draft`\" pulumi-lang-go=\"`draft`\" pulumi-lang-python=\"`draft`\" pulumi-lang-yaml=\"`draft`\" pulumi-lang-java=\"`draft`\" pulumi-lang-hcl=\"`draft`\"\u003e`draft`\u003c/span\u003e (unpublished until you publish it) or \u003cspan pulumi-lang-nodejs=\"`publish`\" pulumi-lang-dotnet=\"`Publish`\" pulumi-lang-go=\"`publish`\" pulumi-lang-python=\"`publish`\" pulumi-lang-yaml=\"`publish`\" pulumi-lang-java=\"`publish`\" pulumi-lang-hcl=\"`publish`\"\u003e`publish`\u003c/span\u003e.\n"
+                    },
+                    "components": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/types/maple:index/StatusPageComponent:StatusPageComponent"
+                        },
+                        "description": "Every component, in display order (at most 200). Components are matched to the page's existing ones by name, so their IDs, incidents and uptime history survive edits; a renamed one is recreated, and one left out is deleted.\n"
+                    },
+                    "customDomain": {
+                        "type": "string",
+                        "description": "Also serve the page on this hostname, e.g. `status.acme.com`. Add the records in \u003cspan pulumi-lang-nodejs=\"`customDomainDnsRecords`\" pulumi-lang-dotnet=\"`CustomDomainDnsRecords`\" pulumi-lang-go=\"`customDomainDnsRecords`\" pulumi-lang-python=\"`custom_domain_dns_records`\" pulumi-lang-yaml=\"`customDomainDnsRecords`\" pulumi-lang-java=\"`customDomainDnsRecords`\" pulumi-lang-hcl=\"`custom_domain_dns_records`\"\u003e`customDomainDnsRecords`\u003c/span\u003e at your DNS provider. Removing it removes the domain.\n"
+                    },
+                    "customDomainCnameTarget": {
+                        "type": "string",
+                        "description": "The hostname to CNAME \u003cspan pulumi-lang-nodejs=\"`customDomain`\" pulumi-lang-dotnet=\"`CustomDomain`\" pulumi-lang-go=\"`customDomain`\" pulumi-lang-python=\"`custom_domain`\" pulumi-lang-yaml=\"`customDomain`\" pulumi-lang-java=\"`customDomain`\" pulumi-lang-hcl=\"`custom_domain`\"\u003e`customDomain`\u003c/span\u003e to.\n"
+                    },
+                    "customDomainDnsRecords": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/types/maple:index/StatusPageCustomDomainDnsRecord:StatusPageCustomDomainDnsRecord"
+                        },
+                        "description": "The DNS records \u003cspan pulumi-lang-nodejs=\"`customDomain`\" pulumi-lang-dotnet=\"`CustomDomain`\" pulumi-lang-go=\"`customDomain`\" pulumi-lang-python=\"`custom_domain`\" pulumi-lang-yaml=\"`customDomain`\" pulumi-lang-java=\"`customDomain`\" pulumi-lang-hcl=\"`custom_domain`\"\u003e`customDomain`\u003c/span\u003e needs: the \u003cspan pulumi-lang-nodejs=\"`routing`\" pulumi-lang-dotnet=\"`Routing`\" pulumi-lang-go=\"`routing`\" pulumi-lang-python=\"`routing`\" pulumi-lang-yaml=\"`routing`\" pulumi-lang-java=\"`routing`\" pulumi-lang-hcl=\"`routing`\"\u003e`routing`\u003c/span\u003e CNAME, and \u003cspan pulumi-lang-nodejs=\"`ownership`\" pulumi-lang-dotnet=\"`Ownership`\" pulumi-lang-go=\"`ownership`\" pulumi-lang-python=\"`ownership`\" pulumi-lang-yaml=\"`ownership`\" pulumi-lang-java=\"`ownership`\" pulumi-lang-hcl=\"`ownership`\"\u003e`ownership`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`certificate`\" pulumi-lang-dotnet=\"`Certificate`\" pulumi-lang-go=\"`certificate`\" pulumi-lang-python=\"`certificate`\" pulumi-lang-yaml=\"`certificate`\" pulumi-lang-java=\"`certificate`\" pulumi-lang-hcl=\"`certificate`\"\u003e`certificate`\u003c/span\u003e TXT records while the domain is verified.\n"
+                    },
+                    "description": {
+                        "type": "string",
+                        "description": "Text under the title.\n"
+                    },
+                    "faviconUrl": {
+                        "type": "string",
+                        "description": "The browser tab icon. An https URL, or an uploaded image as a base64 `data:image/...` URL of at most 128 KB, e.g. `\"data:image/png;base64,${filebase64(\"logo.png\")}\"`.\n"
+                    },
+                    "logoDarkUrl": {
+                        "type": "string",
+                        "description": "A logo shown in dark mode instead of \u003cspan pulumi-lang-nodejs=\"`logoUrl`\" pulumi-lang-dotnet=\"`LogoUrl`\" pulumi-lang-go=\"`logoUrl`\" pulumi-lang-python=\"`logo_url`\" pulumi-lang-yaml=\"`logoUrl`\" pulumi-lang-java=\"`logoUrl`\" pulumi-lang-hcl=\"`logo_url`\"\u003e`logoUrl`\u003c/span\u003e. An https URL, or an uploaded image as a base64 `data:image/...` URL of at most 128 KB, e.g. `\"data:image/png;base64,${filebase64(\"logo.png\")}\"`.\n"
+                    },
+                    "logoUrl": {
+                        "type": "string",
+                        "description": "The logo. An https URL, or an uploaded image as a base64 `data:image/...` URL of at most 128 KB, e.g. `\"data:image/png;base64,${filebase64(\"logo.png\")}\"`.\n"
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Shown as the page title.\n"
+                    },
+                    "password": {
+                        "type": "string",
+                        "description": "The password visitors of a \u003cspan pulumi-lang-nodejs=\"`password`\" pulumi-lang-dotnet=\"`Password`\" pulumi-lang-go=\"`password`\" pulumi-lang-python=\"`password`\" pulumi-lang-yaml=\"`password`\" pulumi-lang-java=\"`password`\" pulumi-lang-hcl=\"`password`\"\u003e`password`\u003c/span\u003e page enter, 8 to 256 characters. Stored by Maple only as a hash, so Terraform cannot see it change outside Terraform. Unset removes the password, unless the page keeps \u003cspan pulumi-lang-nodejs=\"`password`\" pulumi-lang-dotnet=\"`Password`\" pulumi-lang-go=\"`password`\" pulumi-lang-python=\"`password`\" pulumi-lang-yaml=\"`password`\" pulumi-lang-java=\"`password`\" pulumi-lang-hcl=\"`password`\"\u003e`password`\u003c/span\u003e visibility set outside Terraform.\n",
+                        "secret": true
+                    },
+                    "privacyUrl": {
+                        "type": "string",
+                        "description": "An https link to your privacy policy, shown in the footer.\n"
+                    },
+                    "showPoweredBy": {
+                        "type": "boolean",
+                        "description": "Whether the page credits Maple. Defaults to \u003cspan pulumi-lang-nodejs=\"`true`\" pulumi-lang-dotnet=\"`True`\" pulumi-lang-go=\"`true`\" pulumi-lang-python=\"`true`\" pulumi-lang-yaml=\"`true`\" pulumi-lang-java=\"`true`\" pulumi-lang-hcl=\"`true`\"\u003e`true`\u003c/span\u003e.\n"
+                    },
+                    "slug": {
+                        "type": "string",
+                        "description": "The page's address, `/s/\u003corg key\u003e/\u003cslug\u003e` on the status domain: 3 to 48 lowercase letters, digits or inner hyphens. Unique within the organization.\n"
+                    },
+                    "supportUrl": {
+                        "type": "string",
+                        "description": "An https link to your support page, shown in the header.\n"
+                    },
+                    "termsUrl": {
+                        "type": "string",
+                        "description": "An https link to your terms of service, shown in the footer.\n"
+                    },
+                    "theme": {
+                        "$ref": "#/types/maple:index/StatusPageTheme:StatusPageTheme",
+                        "description": "How the page looks. Unset fields take the default theme's value. Text must reach a WCAG AA contrast of 4.5:1.\n"
+                    },
+                    "visibility": {
+                        "type": "string",
+                        "description": "Who can read the page: \u003cspan pulumi-lang-nodejs=\"`public`\" pulumi-lang-dotnet=\"`Public`\" pulumi-lang-go=\"`public`\" pulumi-lang-python=\"`public`\" pulumi-lang-yaml=\"`public`\" pulumi-lang-java=\"`public`\" pulumi-lang-hcl=\"`public`\"\u003e`public`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`password`\" pulumi-lang-dotnet=\"`Password`\" pulumi-lang-go=\"`password`\" pulumi-lang-python=\"`password`\" pulumi-lang-yaml=\"`password`\" pulumi-lang-java=\"`password`\" pulumi-lang-hcl=\"`password`\"\u003e`password`\u003c/span\u003e (needs \u003cspan pulumi-lang-nodejs=\"`password`\" pulumi-lang-dotnet=\"`Password`\" pulumi-lang-go=\"`password`\" pulumi-lang-python=\"`password`\" pulumi-lang-yaml=\"`password`\" pulumi-lang-java=\"`password`\" pulumi-lang-hcl=\"`password`\"\u003e`password`\u003c/span\u003e) or \u003cspan pulumi-lang-nodejs=\"`internal`\" pulumi-lang-dotnet=\"`Internal`\" pulumi-lang-go=\"`internal`\" pulumi-lang-python=\"`internal`\" pulumi-lang-yaml=\"`internal`\" pulumi-lang-java=\"`internal`\" pulumi-lang-hcl=\"`internal`\"\u003e`internal`\u003c/span\u003e (only your organization's members, in Maple; incompatible with \u003cspan pulumi-lang-nodejs=\"`customDomain`\" pulumi-lang-dotnet=\"`CustomDomain`\" pulumi-lang-go=\"`customDomain`\" pulumi-lang-python=\"`custom_domain`\" pulumi-lang-yaml=\"`customDomain`\" pulumi-lang-java=\"`customDomain`\" pulumi-lang-hcl=\"`custom_domain`\"\u003e`customDomain`\u003c/span\u003e). Unset keeps the page's visibility, \u003cspan pulumi-lang-nodejs=\"`public`\" pulumi-lang-dotnet=\"`Public`\" pulumi-lang-go=\"`public`\" pulumi-lang-python=\"`public`\" pulumi-lang-yaml=\"`public`\" pulumi-lang-java=\"`public`\" pulumi-lang-hcl=\"`public`\"\u003e`public`\u003c/span\u003e for a new page.\n"
+                    },
+                    "websiteUrl": {
+                        "type": "string",
+                        "description": "Your site, linked from the page.\n"
                     }
                 },
                 "type": "object"

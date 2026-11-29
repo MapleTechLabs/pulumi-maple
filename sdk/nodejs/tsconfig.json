@@ -29,6 +29,10 @@
         "index.ts",
         "provider.ts",
         "scrapeTarget.ts",
+        "statusPage.ts",
+        "types/index.ts",
+        "types/input.ts",
+        "types/output.ts",
         "uptimeMonitor.ts",
         "utilities.ts"
     ]

@@ -59,6 +59,17 @@
                     }
                 }
             },
+            "maple_status_page": {
+                "current": "maple:index/statusPage:StatusPage",
+                "fields": {
+                    "components": {
+                        "maxItemsOne": false
+                    },
+                    "custom_domain_dns_records": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "maple_uptime_monitor": {
                 "current": "maple:index/uptimeMonitor:UptimeMonitor",
                 "fields": {
@@ -82,6 +93,7 @@
             "maple_api_key": {},
             "maple_dashboard": {},
             "maple_scrape_target": {},
+            "maple_status_page": {},
             "maple_uptime_monitor": {}
         }
     }
