@@ -71,7 +71,10 @@ jobs:
 
             # A changeset naming a package outside the workspace fails the release run on main.
             # `changeset status` compares against main, so it needs main and the history down to it.
+            # The version PR consumes every changeset and adds none, which `changeset status`
+            # reports as an error, so it is skipped there.
             - name: Changesets are valid
+              if: github.head_ref != 'changeset-release/main'
               run: |
                   git fetch --no-tags --unshallow origin main
                   git show-ref --verify -q refs/heads/main || git branch main FETCH_HEAD
