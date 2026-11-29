@@ -31,6 +31,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &Dashboard{}
 	case "maple:index/scrapeTarget:ScrapeTarget":
 		r = &ScrapeTarget{}
+	case "maple:index/statusPage:StatusPage":
+		r = &StatusPage{}
 	case "maple:index/uptimeMonitor:UptimeMonitor":
 		r = &UptimeMonitor{}
 	default:
@@ -87,6 +89,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"maple",
 		"index/scrapeTarget",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"maple",
+		"index/statusPage",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

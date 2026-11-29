@@ -38,6 +38,11 @@ export type ScrapeTarget = import("./scrapeTarget").ScrapeTarget;
 export const ScrapeTarget: typeof import("./scrapeTarget").ScrapeTarget = null as any;
 utilities.lazyLoad(exports, ["ScrapeTarget"], () => require("./scrapeTarget"));
 
+export { StatusPageArgs, StatusPageState } from "./statusPage";
+export type StatusPage = import("./statusPage").StatusPage;
+export const StatusPage: typeof import("./statusPage").StatusPage = null as any;
+utilities.lazyLoad(exports, ["StatusPage"], () => require("./statusPage"));
+
 export { UptimeMonitorArgs, UptimeMonitorState } from "./uptimeMonitor";
 export type UptimeMonitor = import("./uptimeMonitor").UptimeMonitor;
 export const UptimeMonitor: typeof import("./uptimeMonitor").UptimeMonitor = null as any;
@@ -46,9 +51,11 @@ utilities.lazyLoad(exports, ["UptimeMonitor"], () => require("./uptimeMonitor"))
 
 // Export sub-modules:
 import * as config from "./config";
+import * as types from "./types";
 
 export {
     config,
+    types,
 };
 
 const _module = {
@@ -65,6 +72,8 @@ const _module = {
                 return new Dashboard(name, <any>undefined, { urn })
             case "maple:index/scrapeTarget:ScrapeTarget":
                 return new ScrapeTarget(name, <any>undefined, { urn })
+            case "maple:index/statusPage:StatusPage":
+                return new StatusPage(name, <any>undefined, { urn })
             case "maple:index/uptimeMonitor:UptimeMonitor":
                 return new UptimeMonitor(name, <any>undefined, { urn })
             default:
@@ -77,6 +86,7 @@ pulumi.runtime.registerResourceModule("maple", "index/alertRule", _module)
 pulumi.runtime.registerResourceModule("maple", "index/apiKey", _module)
 pulumi.runtime.registerResourceModule("maple", "index/dashboard", _module)
 pulumi.runtime.registerResourceModule("maple", "index/scrapeTarget", _module)
+pulumi.runtime.registerResourceModule("maple", "index/statusPage", _module)
 pulumi.runtime.registerResourceModule("maple", "index/uptimeMonitor", _module)
 pulumi.runtime.registerResourcePackage("maple", {
     version: utilities.getVersion(),
