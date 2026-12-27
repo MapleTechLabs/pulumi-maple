@@ -27,10 +27,24 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &AlertRule{}
 	case "maple:index/apiKey:ApiKey":
 		r = &ApiKey{}
+	case "maple:index/attributeMapping:AttributeMapping":
+		r = &AttributeMapping{}
 	case "maple:index/dashboard:Dashboard":
 		r = &Dashboard{}
+	case "maple:index/escalationChain:EscalationChain":
+		r = &EscalationChain{}
+	case "maple:index/ingestRule:IngestRule":
+		r = &IngestRule{}
+	case "maple:index/maintenanceWindow:MaintenanceWindow":
+		r = &MaintenanceWindow{}
+	case "maple:index/oncallSchedule:OncallSchedule":
+		r = &OncallSchedule{}
 	case "maple:index/scrapeTarget:ScrapeTarget":
 		r = &ScrapeTarget{}
+	case "maple:index/slo:Slo":
+		r = &Slo{}
+	case "maple:index/source:Source":
+		r = &Source{}
 	case "maple:index/statusPage:StatusPage":
 		r = &StatusPage{}
 	case "maple:index/uptimeMonitor:UptimeMonitor":
@@ -83,12 +97,47 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"maple",
+		"index/attributeMapping",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"maple",
 		"index/dashboard",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
 		"maple",
+		"index/escalationChain",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"maple",
+		"index/ingestRule",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"maple",
+		"index/maintenanceWindow",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"maple",
+		"index/oncallSchedule",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"maple",
 		"index/scrapeTarget",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"maple",
+		"index/slo",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"maple",
+		"index/source",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

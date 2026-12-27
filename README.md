@@ -1,7 +1,7 @@
 # Pulumi provider for Maple
 
-Manage [Maple](https://maple.dev) dashboards, alert rules, alert destinations, uptime monitors,
-status pages, scrape targets and API keys from Pulumi programs, through the public
+Manage [Maple](https://maple.dev) dashboards, alerting, on-call, SLOs, uptime monitors,
+status pages, ingest and API keys from Pulumi programs, through the public
 [v2 API](https://api.maple.dev/v2/docs).
 
 | Language   | Package                                                       |

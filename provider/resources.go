@@ -34,7 +34,7 @@ func Provider() tfbridge.ProviderInfo {
 		Publisher:         "Maple",
 		LogoURL:           "https://maple.dev/brand/wordmark/maple-lockup-primary.svg",
 		PluginDownloadURL: "github://api.github.com/MapleTechLabs/pulumi-maple",
-		Description:       "Manage Maple dashboards, alert rules, alert destinations, uptime monitors, scrape targets and API keys.",
+		Description:       "Manage Maple dashboards, alerting, on-call, SLOs, uptime monitors, status pages, ingest and API keys.",
 		Keywords:          []string{"maple", "observability", "opentelemetry", "category/monitoring"},
 		License:           "MIT",
 		Homepage:          "https://maple.dev/docs/iac/pulumi",

@@ -5,7 +5,7 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "./utilities";
 
 /**
- * An HTTP, TCP, DNS or heartbeat uptime monitor.
+ * An HTTP, TCP, DNS, multistep or heartbeat uptime monitor.
  *
  * ## Example Usage
  *
@@ -94,7 +94,7 @@ export class UptimeMonitor extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly alertRuleId: pulumi.Output<string>;
     /**
-     * The check, with `type` `http`, `tcp`, `dns` or `heartbeat`. Write it with `jsonencode(...)`. Changing `type` replaces the monitor.
+     * The check, with `type` `http`, `tcp`, `dns`, `multistep` or `heartbeat`. Write it with `jsonencode(...)`. Changing `type` replaces the monitor.
      */
     declare public readonly config: pulumi.Output<string>;
     /**
@@ -186,7 +186,7 @@ export interface UptimeMonitorState {
      */
     alertRuleId?: pulumi.Input<string | undefined>;
     /**
-     * The check, with `type` `http`, `tcp`, `dns` or `heartbeat`. Write it with `jsonencode(...)`. Changing `type` replaces the monitor.
+     * The check, with `type` `http`, `tcp`, `dns`, `multistep` or `heartbeat`. Write it with `jsonencode(...)`. Changing `type` replaces the monitor.
      */
     config?: pulumi.Input<string | undefined>;
     /**
@@ -228,7 +228,7 @@ export interface UptimeMonitorState {
  */
 export interface UptimeMonitorArgs {
     /**
-     * The check, with `type` `http`, `tcp`, `dns` or `heartbeat`. Write it with `jsonencode(...)`. Changing `type` replaces the monitor.
+     * The check, with `type` `http`, `tcp`, `dns`, `multistep` or `heartbeat`. Write it with `jsonencode(...)`. Changing `type` replaces the monitor.
      */
     config: pulumi.Input<string>;
     /**

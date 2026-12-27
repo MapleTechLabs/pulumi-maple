@@ -153,7 +153,7 @@ type AlertRule struct {
 	Threshold pulumi.Float64Output `pulumi:"threshold"`
 	// Upper bound for `between` and `notBetween`.
 	ThresholdUpper pulumi.Float64PtrOutput `pulumi:"thresholdUpper"`
-	// Tiered thresholds, one per severity, as an alternative to `severity` + `threshold`: a list of `{ severity, value, upper, recovery_value, destinationIds }`. Read back from the API when unset. Write it with `jsonencode(...)`.
+	// Tiered thresholds, one per severity, as an alternative to `severity` + `threshold`: a list of `{ severity, value, upper, recovery_value, destination_ids, escalationChainId }`. Set `escalationChainId = null` to detach a chain; leaving it out keeps the current one. Read back from the API when unset. Write it with `jsonencode(...)`.
 	Thresholds pulumi.StringOutput `pulumi:"thresholds"`
 	// Evaluation window, up to 1440.
 	WindowMinutes pulumi.IntOutput `pulumi:"windowMinutes"`
@@ -253,7 +253,7 @@ type alertRuleState struct {
 	Threshold *float64 `pulumi:"threshold"`
 	// Upper bound for `between` and `notBetween`.
 	ThresholdUpper *float64 `pulumi:"thresholdUpper"`
-	// Tiered thresholds, one per severity, as an alternative to `severity` + `threshold`: a list of `{ severity, value, upper, recovery_value, destinationIds }`. Read back from the API when unset. Write it with `jsonencode(...)`.
+	// Tiered thresholds, one per severity, as an alternative to `severity` + `threshold`: a list of `{ severity, value, upper, recovery_value, destination_ids, escalationChainId }`. Set `escalationChainId = null` to detach a chain; leaving it out keeps the current one. Read back from the API when unset. Write it with `jsonencode(...)`.
 	Thresholds *string `pulumi:"thresholds"`
 	// Evaluation window, up to 1440.
 	WindowMinutes *int `pulumi:"windowMinutes"`
@@ -312,7 +312,7 @@ type AlertRuleState struct {
 	Threshold pulumi.Float64PtrInput
 	// Upper bound for `between` and `notBetween`.
 	ThresholdUpper pulumi.Float64PtrInput
-	// Tiered thresholds, one per severity, as an alternative to `severity` + `threshold`: a list of `{ severity, value, upper, recovery_value, destinationIds }`. Read back from the API when unset. Write it with `jsonencode(...)`.
+	// Tiered thresholds, one per severity, as an alternative to `severity` + `threshold`: a list of `{ severity, value, upper, recovery_value, destination_ids, escalationChainId }`. Set `escalationChainId = null` to detach a chain; leaving it out keeps the current one. Read back from the API when unset. Write it with `jsonencode(...)`.
 	Thresholds pulumi.StringPtrInput
 	// Evaluation window, up to 1440.
 	WindowMinutes pulumi.IntPtrInput
@@ -375,7 +375,7 @@ type alertRuleArgs struct {
 	Threshold *float64 `pulumi:"threshold"`
 	// Upper bound for `between` and `notBetween`.
 	ThresholdUpper *float64 `pulumi:"thresholdUpper"`
-	// Tiered thresholds, one per severity, as an alternative to `severity` + `threshold`: a list of `{ severity, value, upper, recovery_value, destinationIds }`. Read back from the API when unset. Write it with `jsonencode(...)`.
+	// Tiered thresholds, one per severity, as an alternative to `severity` + `threshold`: a list of `{ severity, value, upper, recovery_value, destination_ids, escalationChainId }`. Set `escalationChainId = null` to detach a chain; leaving it out keeps the current one. Read back from the API when unset. Write it with `jsonencode(...)`.
 	Thresholds *string `pulumi:"thresholds"`
 	// Evaluation window, up to 1440.
 	WindowMinutes int `pulumi:"windowMinutes"`
@@ -435,7 +435,7 @@ type AlertRuleArgs struct {
 	Threshold pulumi.Float64PtrInput
 	// Upper bound for `between` and `notBetween`.
 	ThresholdUpper pulumi.Float64PtrInput
-	// Tiered thresholds, one per severity, as an alternative to `severity` + `threshold`: a list of `{ severity, value, upper, recovery_value, destinationIds }`. Read back from the API when unset. Write it with `jsonencode(...)`.
+	// Tiered thresholds, one per severity, as an alternative to `severity` + `threshold`: a list of `{ severity, value, upper, recovery_value, destination_ids, escalationChainId }`. Set `escalationChainId = null` to detach a chain; leaving it out keeps the current one. Read back from the API when unset. Write it with `jsonencode(...)`.
 	Thresholds pulumi.StringPtrInput
 	// Evaluation window, up to 1440.
 	WindowMinutes pulumi.IntInput
@@ -658,7 +658,7 @@ func (o AlertRuleOutput) ThresholdUpper() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v *AlertRule) pulumi.Float64PtrOutput { return v.ThresholdUpper }).(pulumi.Float64PtrOutput)
 }
 
-// Tiered thresholds, one per severity, as an alternative to `severity` + `threshold`: a list of `{ severity, value, upper, recovery_value, destinationIds }`. Read back from the API when unset. Write it with `jsonencode(...)`.
+// Tiered thresholds, one per severity, as an alternative to `severity` + `threshold`: a list of `{ severity, value, upper, recovery_value, destination_ids, escalationChainId }`. Set `escalationChainId = null` to detach a chain; leaving it out keeps the current one. Read back from the API when unset. Write it with `jsonencode(...)`.
 func (o AlertRuleOutput) Thresholds() pulumi.StringOutput {
 	return o.ApplyT(func(v *AlertRule) pulumi.StringOutput { return v.Thresholds }).(pulumi.StringOutput)
 }

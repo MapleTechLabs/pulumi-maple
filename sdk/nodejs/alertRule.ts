@@ -188,7 +188,7 @@ export class AlertRule extends pulumi.CustomResource {
      */
     declare public readonly thresholdUpper: pulumi.Output<number | undefined>;
     /**
-     * Tiered thresholds, one per severity, as an alternative to `severity` + `threshold`: a list of `{ severity, value, upper, recovery_value, destinationIds }`. Read back from the API when unset. Write it with `jsonencode(...)`.
+     * Tiered thresholds, one per severity, as an alternative to `severity` + `threshold`: a list of `{ severity, value, upper, recovery_value, destination_ids, escalationChainId }`. Set `escalationChainId = null` to detach a chain; leaving it out keeps the current one. Read back from the API when unset. Write it with `jsonencode(...)`.
      */
     declare public readonly thresholds: pulumi.Output<string>;
     /**
@@ -394,7 +394,7 @@ export interface AlertRuleState {
      */
     thresholdUpper?: pulumi.Input<number | undefined>;
     /**
-     * Tiered thresholds, one per severity, as an alternative to `severity` + `threshold`: a list of `{ severity, value, upper, recovery_value, destinationIds }`. Read back from the API when unset. Write it with `jsonencode(...)`.
+     * Tiered thresholds, one per severity, as an alternative to `severity` + `threshold`: a list of `{ severity, value, upper, recovery_value, destination_ids, escalationChainId }`. Set `escalationChainId = null` to detach a chain; leaving it out keeps the current one. Read back from the API when unset. Write it with `jsonencode(...)`.
      */
     thresholds?: pulumi.Input<string | undefined>;
     /**
@@ -512,7 +512,7 @@ export interface AlertRuleArgs {
      */
     thresholdUpper?: pulumi.Input<number | undefined>;
     /**
-     * Tiered thresholds, one per severity, as an alternative to `severity` + `threshold`: a list of `{ severity, value, upper, recovery_value, destinationIds }`. Read back from the API when unset. Write it with `jsonencode(...)`.
+     * Tiered thresholds, one per severity, as an alternative to `severity` + `threshold`: a list of `{ severity, value, upper, recovery_value, destination_ids, escalationChainId }`. Set `escalationChainId = null` to detach a chain; leaving it out keeps the current one. Read back from the API when unset. Write it with `jsonencode(...)`.
      */
     thresholds?: pulumi.Input<string | undefined>;
     /**

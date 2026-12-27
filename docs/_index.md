@@ -1,10 +1,10 @@
 ---
 title: Maple
-meta_desc: Use the Maple provider for Pulumi to manage Maple dashboards, alert rules, alert destinations, uptime monitors, status pages, scrape targets and API keys.
+meta_desc: Use the Maple provider for Pulumi to manage Maple dashboards, alerting, on-call, SLOs, uptime monitors, status pages, ingest and API keys.
 layout: package
 ---
 
-The Maple provider for Pulumi lets you manage [Maple](https://maple.dev) observability configuration (dashboards, alert rules and their notification destinations, uptime and heartbeat monitors, status pages, scrape targets and API keys) as part of your Pulumi programs. It talks to Maple's public [v2 API](https://maple.dev/docs/reference/api) and is built from the [Maple Terraform provider](https://registry.terraform.io/providers/MapleTechLabs/maple/latest), so both have the same resources and fields.
+The Maple provider for Pulumi lets you manage [Maple](https://maple.dev) observability configuration (dashboards, alert rules and their notification destinations, on-call schedules and escalation chains, SLOs, maintenance windows, uptime and heartbeat monitors, status pages, scrape targets, ingest sources and rules, and API keys) as part of your Pulumi programs. It talks to Maple's public [v2 API](https://maple.dev/docs/reference/api) and is built from the [Maple Terraform provider](https://registry.terraform.io/providers/MapleTechLabs/maple/latest), so both have the same resources and fields.
 
 ## Installation
 
@@ -175,11 +175,18 @@ pulumi up
 ## Resources
 
 - `maple.Dashboard`
-- `maple.AlertDestination`: PagerDuty, webhook, Discord, Telegram, Google Chat, email and chat workspace channels
+- `maple.AlertDestination`: PagerDuty, webhook, Discord, Telegram, Google Chat, Microsoft Teams, incident.io, Linear, email and chat workspace channels
 - `maple.AlertRule`
-- `maple.UptimeMonitor`: HTTP, TCP, DNS and heartbeat monitors
+- `maple.EscalationChain`: who is notified, in which order
+- `maple.OncallSchedule`: rotations an escalation chain can page
+- `maple.MaintenanceWindow`: mutes matching alerts on a schedule
+- `maple.Slo`: an objective with burn-rate alerting
+- `maple.UptimeMonitor`: HTTP, TCP, DNS, multistep and heartbeat monitors
 - `maple.StatusPage`: a public or password-protected status page, its components, theme and custom domain
 - `maple.ScrapeTarget`
+- `maple.Source`: an ingest source and its secret
+- `maple.IngestRule`: drops, samples, redacts or parses telemetry before it is stored
+- `maple.AttributeMapping`: copies or moves an attribute at ingest
 - `maple.ApiKey`
 - `maple.getIngestKeys`: reads the organization's ingest keys
 

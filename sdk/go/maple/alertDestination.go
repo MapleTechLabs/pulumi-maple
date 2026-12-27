@@ -71,6 +71,8 @@ import (
 type AlertDestination struct {
 	pulumi.CustomResourceState
 
+	// `incident-io`: the ID of the HTTP alert source in incident.io.
+	AlertSourceConfigId pulumi.StringPtrOutput `pulumi:"alertSourceConfigId"`
 	// `telegram`: the bot token.
 	BotToken pulumi.StringPtrOutput `pulumi:"botToken"`
 	// `chat`: the channel to post to.
@@ -91,11 +93,15 @@ type AlertDestination struct {
 	SigningSecret pulumi.StringPtrOutput `pulumi:"signingSecret"`
 	// One-line description of where alerts go.
 	Summary pulumi.StringOutput `pulumi:"summary"`
-	// Channel type: `pagerduty`, `webhook`, `discord`, `telegram`, `google-chat`, `email` or `chat`. Changing it replaces the destination.
+	// `linear`: the team that gets an issue per incident. Connect Linear in Maple first.
+	TeamId pulumi.StringPtrOutput `pulumi:"teamId"`
+	// `incident-io`: the alert source's token.
+	Token pulumi.StringPtrOutput `pulumi:"token"`
+	// Channel type: `pagerduty`, `webhook`, `discord`, `telegram`, `google-chat`, `microsoft-teams`, `incident-io`, `linear`, `email` or `chat`. Changing it replaces the destination.
 	Type pulumi.StringOutput `pulumi:"type"`
 	// `webhook`: the URL Maple POSTs to. Sensitive, since webhook URLs often carry a token.
 	Url pulumi.StringPtrOutput `pulumi:"url"`
-	// `discord`, `google-chat`: the channel webhook URL.
+	// `discord`, `google-chat`, `microsoft-teams`: the channel webhook URL.
 	WebhookUrl pulumi.StringPtrOutput `pulumi:"webhookUrl"`
 	// `chat`: the linked chat workspace. Changing it replaces the destination.
 	WorkspaceId pulumi.StringPtrOutput `pulumi:"workspaceId"`
@@ -123,6 +129,9 @@ func NewAlertDestination(ctx *pulumi.Context,
 	if args.SigningSecret != nil {
 		args.SigningSecret = pulumi.ToSecret(args.SigningSecret).(pulumi.StringPtrInput)
 	}
+	if args.Token != nil {
+		args.Token = pulumi.ToSecret(args.Token).(pulumi.StringPtrInput)
+	}
 	if args.Url != nil {
 		args.Url = pulumi.ToSecret(args.Url).(pulumi.StringPtrInput)
 	}
@@ -133,6 +142,7 @@ func NewAlertDestination(ctx *pulumi.Context,
 		"botToken",
 		"integrationKey",
 		"signingSecret",
+		"token",
 		"url",
 		"webhookUrl",
 	})
@@ -160,6 +170,8 @@ func GetAlertDestination(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering AlertDestination resources.
 type alertDestinationState struct {
+	// `incident-io`: the ID of the HTTP alert source in incident.io.
+	AlertSourceConfigId *string `pulumi:"alertSourceConfigId"`
 	// `telegram`: the bot token.
 	BotToken *string `pulumi:"botToken"`
 	// `chat`: the channel to post to.
@@ -180,17 +192,23 @@ type alertDestinationState struct {
 	SigningSecret *string `pulumi:"signingSecret"`
 	// One-line description of where alerts go.
 	Summary *string `pulumi:"summary"`
-	// Channel type: `pagerduty`, `webhook`, `discord`, `telegram`, `google-chat`, `email` or `chat`. Changing it replaces the destination.
+	// `linear`: the team that gets an issue per incident. Connect Linear in Maple first.
+	TeamId *string `pulumi:"teamId"`
+	// `incident-io`: the alert source's token.
+	Token *string `pulumi:"token"`
+	// Channel type: `pagerduty`, `webhook`, `discord`, `telegram`, `google-chat`, `microsoft-teams`, `incident-io`, `linear`, `email` or `chat`. Changing it replaces the destination.
 	Type *string `pulumi:"type"`
 	// `webhook`: the URL Maple POSTs to. Sensitive, since webhook URLs often carry a token.
 	Url *string `pulumi:"url"`
-	// `discord`, `google-chat`: the channel webhook URL.
+	// `discord`, `google-chat`, `microsoft-teams`: the channel webhook URL.
 	WebhookUrl *string `pulumi:"webhookUrl"`
 	// `chat`: the linked chat workspace. Changing it replaces the destination.
 	WorkspaceId *string `pulumi:"workspaceId"`
 }
 
 type AlertDestinationState struct {
+	// `incident-io`: the ID of the HTTP alert source in incident.io.
+	AlertSourceConfigId pulumi.StringPtrInput
 	// `telegram`: the bot token.
 	BotToken pulumi.StringPtrInput
 	// `chat`: the channel to post to.
@@ -211,11 +229,15 @@ type AlertDestinationState struct {
 	SigningSecret pulumi.StringPtrInput
 	// One-line description of where alerts go.
 	Summary pulumi.StringPtrInput
-	// Channel type: `pagerduty`, `webhook`, `discord`, `telegram`, `google-chat`, `email` or `chat`. Changing it replaces the destination.
+	// `linear`: the team that gets an issue per incident. Connect Linear in Maple first.
+	TeamId pulumi.StringPtrInput
+	// `incident-io`: the alert source's token.
+	Token pulumi.StringPtrInput
+	// Channel type: `pagerduty`, `webhook`, `discord`, `telegram`, `google-chat`, `microsoft-teams`, `incident-io`, `linear`, `email` or `chat`. Changing it replaces the destination.
 	Type pulumi.StringPtrInput
 	// `webhook`: the URL Maple POSTs to. Sensitive, since webhook URLs often carry a token.
 	Url pulumi.StringPtrInput
-	// `discord`, `google-chat`: the channel webhook URL.
+	// `discord`, `google-chat`, `microsoft-teams`: the channel webhook URL.
 	WebhookUrl pulumi.StringPtrInput
 	// `chat`: the linked chat workspace. Changing it replaces the destination.
 	WorkspaceId pulumi.StringPtrInput
@@ -226,6 +248,8 @@ func (AlertDestinationState) ElementType() reflect.Type {
 }
 
 type alertDestinationArgs struct {
+	// `incident-io`: the ID of the HTTP alert source in incident.io.
+	AlertSourceConfigId *string `pulumi:"alertSourceConfigId"`
 	// `telegram`: the bot token.
 	BotToken *string `pulumi:"botToken"`
 	// `chat`: the channel to post to.
@@ -242,11 +266,15 @@ type alertDestinationArgs struct {
 	Name string `pulumi:"name"`
 	// `webhook`: secret used to sign each request (optional).
 	SigningSecret *string `pulumi:"signingSecret"`
-	// Channel type: `pagerduty`, `webhook`, `discord`, `telegram`, `google-chat`, `email` or `chat`. Changing it replaces the destination.
+	// `linear`: the team that gets an issue per incident. Connect Linear in Maple first.
+	TeamId *string `pulumi:"teamId"`
+	// `incident-io`: the alert source's token.
+	Token *string `pulumi:"token"`
+	// Channel type: `pagerduty`, `webhook`, `discord`, `telegram`, `google-chat`, `microsoft-teams`, `incident-io`, `linear`, `email` or `chat`. Changing it replaces the destination.
 	Type string `pulumi:"type"`
 	// `webhook`: the URL Maple POSTs to. Sensitive, since webhook URLs often carry a token.
 	Url *string `pulumi:"url"`
-	// `discord`, `google-chat`: the channel webhook URL.
+	// `discord`, `google-chat`, `microsoft-teams`: the channel webhook URL.
 	WebhookUrl *string `pulumi:"webhookUrl"`
 	// `chat`: the linked chat workspace. Changing it replaces the destination.
 	WorkspaceId *string `pulumi:"workspaceId"`
@@ -254,6 +282,8 @@ type alertDestinationArgs struct {
 
 // The set of arguments for constructing a AlertDestination resource.
 type AlertDestinationArgs struct {
+	// `incident-io`: the ID of the HTTP alert source in incident.io.
+	AlertSourceConfigId pulumi.StringPtrInput
 	// `telegram`: the bot token.
 	BotToken pulumi.StringPtrInput
 	// `chat`: the channel to post to.
@@ -270,11 +300,15 @@ type AlertDestinationArgs struct {
 	Name pulumi.StringInput
 	// `webhook`: secret used to sign each request (optional).
 	SigningSecret pulumi.StringPtrInput
-	// Channel type: `pagerduty`, `webhook`, `discord`, `telegram`, `google-chat`, `email` or `chat`. Changing it replaces the destination.
+	// `linear`: the team that gets an issue per incident. Connect Linear in Maple first.
+	TeamId pulumi.StringPtrInput
+	// `incident-io`: the alert source's token.
+	Token pulumi.StringPtrInput
+	// Channel type: `pagerduty`, `webhook`, `discord`, `telegram`, `google-chat`, `microsoft-teams`, `incident-io`, `linear`, `email` or `chat`. Changing it replaces the destination.
 	Type pulumi.StringInput
 	// `webhook`: the URL Maple POSTs to. Sensitive, since webhook URLs often carry a token.
 	Url pulumi.StringPtrInput
-	// `discord`, `google-chat`: the channel webhook URL.
+	// `discord`, `google-chat`, `microsoft-teams`: the channel webhook URL.
 	WebhookUrl pulumi.StringPtrInput
 	// `chat`: the linked chat workspace. Changing it replaces the destination.
 	WorkspaceId pulumi.StringPtrInput
@@ -367,6 +401,11 @@ func (o AlertDestinationOutput) ToAlertDestinationOutputWithContext(ctx context.
 	return o
 }
 
+// `incident-io`: the ID of the HTTP alert source in incident.io.
+func (o AlertDestinationOutput) AlertSourceConfigId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AlertDestination) pulumi.StringPtrOutput { return v.AlertSourceConfigId }).(pulumi.StringPtrOutput)
+}
+
 // `telegram`: the bot token.
 func (o AlertDestinationOutput) BotToken() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AlertDestination) pulumi.StringPtrOutput { return v.BotToken }).(pulumi.StringPtrOutput)
@@ -417,7 +456,17 @@ func (o AlertDestinationOutput) Summary() pulumi.StringOutput {
 	return o.ApplyT(func(v *AlertDestination) pulumi.StringOutput { return v.Summary }).(pulumi.StringOutput)
 }
 
-// Channel type: `pagerduty`, `webhook`, `discord`, `telegram`, `google-chat`, `email` or `chat`. Changing it replaces the destination.
+// `linear`: the team that gets an issue per incident. Connect Linear in Maple first.
+func (o AlertDestinationOutput) TeamId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AlertDestination) pulumi.StringPtrOutput { return v.TeamId }).(pulumi.StringPtrOutput)
+}
+
+// `incident-io`: the alert source's token.
+func (o AlertDestinationOutput) Token() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AlertDestination) pulumi.StringPtrOutput { return v.Token }).(pulumi.StringPtrOutput)
+}
+
+// Channel type: `pagerduty`, `webhook`, `discord`, `telegram`, `google-chat`, `microsoft-teams`, `incident-io`, `linear`, `email` or `chat`. Changing it replaces the destination.
 func (o AlertDestinationOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v *AlertDestination) pulumi.StringOutput { return v.Type }).(pulumi.StringOutput)
 }
@@ -427,7 +476,7 @@ func (o AlertDestinationOutput) Url() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AlertDestination) pulumi.StringPtrOutput { return v.Url }).(pulumi.StringPtrOutput)
 }
 
-// `discord`, `google-chat`: the channel webhook URL.
+// `discord`, `google-chat`, `microsoft-teams`: the channel webhook URL.
 func (o AlertDestinationOutput) WebhookUrl() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AlertDestination) pulumi.StringPtrOutput { return v.WebhookUrl }).(pulumi.StringPtrOutput)
 }
