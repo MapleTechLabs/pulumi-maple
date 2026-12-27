@@ -65,7 +65,7 @@ export class IngestRule extends pulumi.CustomResource {
     }
 
     /**
-     * `{ type = "drop", keepPercent }`, `{ type = "redact", keys, detectors, patterns, scopes, method }` or `{ type = "parse", steps }`. Write it with `jsonencode(...)`.
+     * `{ type = "drop", keep_percent }`, `{ type = "redact", keys, detectors, patterns, scopes, method }` or `{ type = "parse", steps }`. Write it with `jsonencode(...)`.
      */
     declare public readonly action: pulumi.Output<string>;
     /**
@@ -136,7 +136,7 @@ export class IngestRule extends pulumi.CustomResource {
  */
 export interface IngestRuleState {
     /**
-     * `{ type = "drop", keepPercent }`, `{ type = "redact", keys, detectors, patterns, scopes, method }` or `{ type = "parse", steps }`. Write it with `jsonencode(...)`.
+     * `{ type = "drop", keep_percent }`, `{ type = "redact", keys, detectors, patterns, scopes, method }` or `{ type = "parse", steps }`. Write it with `jsonencode(...)`.
      */
     action?: pulumi.Input<string | undefined>;
     /**
@@ -166,7 +166,7 @@ export interface IngestRuleState {
  */
 export interface IngestRuleArgs {
     /**
-     * `{ type = "drop", keepPercent }`, `{ type = "redact", keys, detectors, patterns, scopes, method }` or `{ type = "parse", steps }`. Write it with `jsonencode(...)`.
+     * `{ type = "drop", keep_percent }`, `{ type = "redact", keys, detectors, patterns, scopes, method }` or `{ type = "parse", steps }`. Write it with `jsonencode(...)`.
      */
     action: pulumi.Input<string>;
     /**

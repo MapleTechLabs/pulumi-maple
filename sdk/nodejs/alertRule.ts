@@ -96,7 +96,7 @@ export class AlertRule extends pulumi.CustomResource {
      */
     declare public readonly breachesOutOf: pulumi.Output<number | undefined>;
     /**
-     * `gt`, `gte`, `lt`, `lte`, `eq`, `neq`, `between` or `notBetween`.
+     * `gt`, `gte`, `lt`, `lte`, `eq`, `neq`, `between` or `not_between`.
      */
     declare public readonly comparator: pulumi.Output<string>;
     /**
@@ -148,15 +148,15 @@ export class AlertRule extends pulumi.CustomResource {
      */
     declare public readonly notificationTemplate: pulumi.Output<string | undefined>;
     /**
-     * `builderQuery`: the query builder draft, as the dashboard's query builder saves it. Write it with `jsonencode(...)`.
+     * `builder_query`: the query builder draft, as the dashboard's query builder saves it. Write it with `jsonencode(...)`.
      */
     declare public readonly queryBuilderDraft: pulumi.Output<string | undefined>;
     /**
-     * `rawQuery`: how rows reduce to one value: `identity`, `sum`, `avg`, `min` or `max`.
+     * `raw_query`: how rows reduce to one value: `identity`, `sum`, `avg`, `min` or `max`.
      */
     declare public readonly rawQueryReducer: pulumi.Output<string | undefined>;
     /**
-     * `rawQuery`: the SQL to evaluate.
+     * `raw_query`: the SQL to evaluate.
      */
     declare public readonly rawQuerySql: pulumi.Output<string | undefined>;
     /**
@@ -172,7 +172,7 @@ export class AlertRule extends pulumi.CustomResource {
      */
     declare public readonly severity: pulumi.Output<string>;
     /**
-     * What the rule measures: `errorRate`, `p95Latency`, `p99Latency`, `apdex`, `throughput`, `builderQuery`, `rawQuery` or `uptime`.
+     * What the rule measures: `error_rate`, `p95_latency`, `p99_latency`, `apdex`, `throughput`, `builder_query`, `raw_query` or `uptime`.
      */
     declare public readonly signalType: pulumi.Output<string>;
     /**
@@ -184,11 +184,11 @@ export class AlertRule extends pulumi.CustomResource {
      */
     declare public readonly threshold: pulumi.Output<number>;
     /**
-     * Upper bound for `between` and `notBetween`.
+     * Upper bound for `between` and `not_between`.
      */
     declare public readonly thresholdUpper: pulumi.Output<number | undefined>;
     /**
-     * Tiered thresholds, one per severity, as an alternative to `severity` + `threshold`: a list of `{ severity, value, upper, recovery_value, destination_ids, escalationChainId }`. Set `escalationChainId = null` to detach a chain; leaving it out keeps the current one. Read back from the API when unset. Write it with `jsonencode(...)`.
+     * Tiered thresholds, one per severity, as an alternative to `severity` + `threshold`: a list of `{ severity, value, upper, recovery_value, destination_ids, escalation_chain_id }`. Set `escalation_chain_id = null` to detach a chain; leaving it out keeps the current one. Read back from the API when unset. Write it with `jsonencode(...)`.
      */
     declare public readonly thresholds: pulumi.Output<string>;
     /**
@@ -302,7 +302,7 @@ export interface AlertRuleState {
      */
     breachesOutOf?: pulumi.Input<number | undefined>;
     /**
-     * `gt`, `gte`, `lt`, `lte`, `eq`, `neq`, `between` or `notBetween`.
+     * `gt`, `gte`, `lt`, `lte`, `eq`, `neq`, `between` or `not_between`.
      */
     comparator?: pulumi.Input<string | undefined>;
     /**
@@ -354,15 +354,15 @@ export interface AlertRuleState {
      */
     notificationTemplate?: pulumi.Input<string | undefined>;
     /**
-     * `builderQuery`: the query builder draft, as the dashboard's query builder saves it. Write it with `jsonencode(...)`.
+     * `builder_query`: the query builder draft, as the dashboard's query builder saves it. Write it with `jsonencode(...)`.
      */
     queryBuilderDraft?: pulumi.Input<string | undefined>;
     /**
-     * `rawQuery`: how rows reduce to one value: `identity`, `sum`, `avg`, `min` or `max`.
+     * `raw_query`: how rows reduce to one value: `identity`, `sum`, `avg`, `min` or `max`.
      */
     rawQueryReducer?: pulumi.Input<string | undefined>;
     /**
-     * `rawQuery`: the SQL to evaluate.
+     * `raw_query`: the SQL to evaluate.
      */
     rawQuerySql?: pulumi.Input<string | undefined>;
     /**
@@ -378,7 +378,7 @@ export interface AlertRuleState {
      */
     severity?: pulumi.Input<string | undefined>;
     /**
-     * What the rule measures: `errorRate`, `p95Latency`, `p99Latency`, `apdex`, `throughput`, `builderQuery`, `rawQuery` or `uptime`.
+     * What the rule measures: `error_rate`, `p95_latency`, `p99_latency`, `apdex`, `throughput`, `builder_query`, `raw_query` or `uptime`.
      */
     signalType?: pulumi.Input<string | undefined>;
     /**
@@ -390,11 +390,11 @@ export interface AlertRuleState {
      */
     threshold?: pulumi.Input<number | undefined>;
     /**
-     * Upper bound for `between` and `notBetween`.
+     * Upper bound for `between` and `not_between`.
      */
     thresholdUpper?: pulumi.Input<number | undefined>;
     /**
-     * Tiered thresholds, one per severity, as an alternative to `severity` + `threshold`: a list of `{ severity, value, upper, recovery_value, destination_ids, escalationChainId }`. Set `escalationChainId = null` to detach a chain; leaving it out keeps the current one. Read back from the API when unset. Write it with `jsonencode(...)`.
+     * Tiered thresholds, one per severity, as an alternative to `severity` + `threshold`: a list of `{ severity, value, upper, recovery_value, destination_ids, escalation_chain_id }`. Set `escalation_chain_id = null` to detach a chain; leaving it out keeps the current one. Read back from the API when unset. Write it with `jsonencode(...)`.
      */
     thresholds?: pulumi.Input<string | undefined>;
     /**
@@ -420,7 +420,7 @@ export interface AlertRuleArgs {
      */
     breachesOutOf?: pulumi.Input<number | undefined>;
     /**
-     * `gt`, `gte`, `lt`, `lte`, `eq`, `neq`, `between` or `notBetween`.
+     * `gt`, `gte`, `lt`, `lte`, `eq`, `neq`, `between` or `not_between`.
      */
     comparator: pulumi.Input<string>;
     /**
@@ -472,15 +472,15 @@ export interface AlertRuleArgs {
      */
     notificationTemplate?: pulumi.Input<string | undefined>;
     /**
-     * `builderQuery`: the query builder draft, as the dashboard's query builder saves it. Write it with `jsonencode(...)`.
+     * `builder_query`: the query builder draft, as the dashboard's query builder saves it. Write it with `jsonencode(...)`.
      */
     queryBuilderDraft?: pulumi.Input<string | undefined>;
     /**
-     * `rawQuery`: how rows reduce to one value: `identity`, `sum`, `avg`, `min` or `max`.
+     * `raw_query`: how rows reduce to one value: `identity`, `sum`, `avg`, `min` or `max`.
      */
     rawQueryReducer?: pulumi.Input<string | undefined>;
     /**
-     * `rawQuery`: the SQL to evaluate.
+     * `raw_query`: the SQL to evaluate.
      */
     rawQuerySql?: pulumi.Input<string | undefined>;
     /**
@@ -496,7 +496,7 @@ export interface AlertRuleArgs {
      */
     severity?: pulumi.Input<string | undefined>;
     /**
-     * What the rule measures: `errorRate`, `p95Latency`, `p99Latency`, `apdex`, `throughput`, `builderQuery`, `rawQuery` or `uptime`.
+     * What the rule measures: `error_rate`, `p95_latency`, `p99_latency`, `apdex`, `throughput`, `builder_query`, `raw_query` or `uptime`.
      */
     signalType: pulumi.Input<string>;
     /**
@@ -508,11 +508,11 @@ export interface AlertRuleArgs {
      */
     threshold?: pulumi.Input<number | undefined>;
     /**
-     * Upper bound for `between` and `notBetween`.
+     * Upper bound for `between` and `not_between`.
      */
     thresholdUpper?: pulumi.Input<number | undefined>;
     /**
-     * Tiered thresholds, one per severity, as an alternative to `severity` + `threshold`: a list of `{ severity, value, upper, recovery_value, destination_ids, escalationChainId }`. Set `escalationChainId = null` to detach a chain; leaving it out keeps the current one. Read back from the API when unset. Write it with `jsonencode(...)`.
+     * Tiered thresholds, one per severity, as an alternative to `severity` + `threshold`: a list of `{ severity, value, upper, recovery_value, destination_ids, escalation_chain_id }`. Set `escalation_chain_id = null` to detach a chain; leaving it out keeps the current one. Read back from the API when unset. Write it with `jsonencode(...)`.
      */
     thresholds?: pulumi.Input<string | undefined>;
     /**

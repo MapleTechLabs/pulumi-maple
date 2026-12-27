@@ -90,7 +90,7 @@ export class Dashboard extends pulumi.CustomResource {
      */
     declare public readonly refreshIntervalSeconds: pulumi.Output<number | undefined>;
     /**
-     * List of collapsible widget groups. Widgets join one with `sectionId` and `tabId`; their `layout` is relative to the section's grid. Write it with `jsonencode(...)`.
+     * List of collapsible widget groups. Widgets join one with `section_id` and `tab_id`; their `layout` is relative to the section's grid. Write it with `jsonencode(...)`.
      */
     declare public readonly sections: pulumi.Output<string | undefined>;
     /**
@@ -98,7 +98,7 @@ export class Dashboard extends pulumi.CustomResource {
      */
     declare public readonly tags: pulumi.Output<string[] | undefined>;
     /**
-     * Default time range, e.g. `{ type = "relative", value = "12h" }` or `{ type = "absolute", startTime = "…", endTime = "…" }`. Defaults to the API's default when unset. Write it with `jsonencode(...)`.
+     * Default time range, e.g. `{ type = "relative", value = "12h" }` or `{ type = "absolute", start_time = "…", end_time = "…" }`. Defaults to the API's default when unset. Write it with `jsonencode(...)`.
      */
     declare public readonly timeRange: pulumi.Output<string>;
     /**
@@ -167,7 +167,7 @@ export interface DashboardState {
      */
     refreshIntervalSeconds?: pulumi.Input<number | undefined>;
     /**
-     * List of collapsible widget groups. Widgets join one with `sectionId` and `tabId`; their `layout` is relative to the section's grid. Write it with `jsonencode(...)`.
+     * List of collapsible widget groups. Widgets join one with `section_id` and `tab_id`; their `layout` is relative to the section's grid. Write it with `jsonencode(...)`.
      */
     sections?: pulumi.Input<string | undefined>;
     /**
@@ -175,7 +175,7 @@ export interface DashboardState {
      */
     tags?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Default time range, e.g. `{ type = "relative", value = "12h" }` or `{ type = "absolute", startTime = "…", endTime = "…" }`. Defaults to the API's default when unset. Write it with `jsonencode(...)`.
+     * Default time range, e.g. `{ type = "relative", value = "12h" }` or `{ type = "absolute", start_time = "…", end_time = "…" }`. Defaults to the API's default when unset. Write it with `jsonencode(...)`.
      */
     timeRange?: pulumi.Input<string | undefined>;
     /**
@@ -205,7 +205,7 @@ export interface DashboardArgs {
      */
     refreshIntervalSeconds?: pulumi.Input<number | undefined>;
     /**
-     * List of collapsible widget groups. Widgets join one with `sectionId` and `tabId`; their `layout` is relative to the section's grid. Write it with `jsonencode(...)`.
+     * List of collapsible widget groups. Widgets join one with `section_id` and `tab_id`; their `layout` is relative to the section's grid. Write it with `jsonencode(...)`.
      */
     sections?: pulumi.Input<string | undefined>;
     /**
@@ -213,7 +213,7 @@ export interface DashboardArgs {
      */
     tags?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Default time range, e.g. `{ type = "relative", value = "12h" }` or `{ type = "absolute", startTime = "…", endTime = "…" }`. Defaults to the API's default when unset. Write it with `jsonencode(...)`.
+     * Default time range, e.g. `{ type = "relative", value = "12h" }` or `{ type = "absolute", start_time = "…", end_time = "…" }`. Defaults to the API's default when unset. Write it with `jsonencode(...)`.
      */
     timeRange?: pulumi.Input<string | undefined>;
     /**

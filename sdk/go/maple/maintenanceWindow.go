@@ -84,7 +84,7 @@ type MaintenanceWindow struct {
 	Name pulumi.StringOutput `pulumi:"name"`
 	// Why the window exists.
 	Reason pulumi.StringPtrOutput `pulumi:"reason"`
-	// `{ type = "once", starts_at, endsAt }` or `{ type = "weekly", time_zone, days, start_time, durationMinutes }`. Write it with `jsonencode(...)`.
+	// `{ type = "once", starts_at, ends_at }` or `{ type = "weekly", time_zone, days, start_time, duration_minutes }`. Write it with `jsonencode(...)`.
 	Schedule pulumi.StringOutput `pulumi:"schedule"`
 }
 
@@ -135,7 +135,7 @@ type maintenanceWindowState struct {
 	Name *string `pulumi:"name"`
 	// Why the window exists.
 	Reason *string `pulumi:"reason"`
-	// `{ type = "once", starts_at, endsAt }` or `{ type = "weekly", time_zone, days, start_time, durationMinutes }`. Write it with `jsonencode(...)`.
+	// `{ type = "once", starts_at, ends_at }` or `{ type = "weekly", time_zone, days, start_time, duration_minutes }`. Write it with `jsonencode(...)`.
 	Schedule *string `pulumi:"schedule"`
 }
 
@@ -148,7 +148,7 @@ type MaintenanceWindowState struct {
 	Name pulumi.StringPtrInput
 	// Why the window exists.
 	Reason pulumi.StringPtrInput
-	// `{ type = "once", starts_at, endsAt }` or `{ type = "weekly", time_zone, days, start_time, durationMinutes }`. Write it with `jsonencode(...)`.
+	// `{ type = "once", starts_at, ends_at }` or `{ type = "weekly", time_zone, days, start_time, duration_minutes }`. Write it with `jsonencode(...)`.
 	Schedule pulumi.StringPtrInput
 }
 
@@ -165,7 +165,7 @@ type maintenanceWindowArgs struct {
 	Name string `pulumi:"name"`
 	// Why the window exists.
 	Reason *string `pulumi:"reason"`
-	// `{ type = "once", starts_at, endsAt }` or `{ type = "weekly", time_zone, days, start_time, durationMinutes }`. Write it with `jsonencode(...)`.
+	// `{ type = "once", starts_at, ends_at }` or `{ type = "weekly", time_zone, days, start_time, duration_minutes }`. Write it with `jsonencode(...)`.
 	Schedule string `pulumi:"schedule"`
 }
 
@@ -179,7 +179,7 @@ type MaintenanceWindowArgs struct {
 	Name pulumi.StringInput
 	// Why the window exists.
 	Reason pulumi.StringPtrInput
-	// `{ type = "once", starts_at, endsAt }` or `{ type = "weekly", time_zone, days, start_time, durationMinutes }`. Write it with `jsonencode(...)`.
+	// `{ type = "once", starts_at, ends_at }` or `{ type = "weekly", time_zone, days, start_time, duration_minutes }`. Write it with `jsonencode(...)`.
 	Schedule pulumi.StringInput
 }
 
@@ -290,7 +290,7 @@ func (o MaintenanceWindowOutput) Reason() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *MaintenanceWindow) pulumi.StringPtrOutput { return v.Reason }).(pulumi.StringPtrOutput)
 }
 
-// `{ type = "once", starts_at, endsAt }` or `{ type = "weekly", time_zone, days, start_time, durationMinutes }`. Write it with `jsonencode(...)`.
+// `{ type = "once", starts_at, ends_at }` or `{ type = "weekly", time_zone, days, start_time, duration_minutes }`. Write it with `jsonencode(...)`.
 func (o MaintenanceWindowOutput) Schedule() pulumi.StringOutput {
 	return o.ApplyT(func(v *MaintenanceWindow) pulumi.StringOutput { return v.Schedule }).(pulumi.StringOutput)
 }

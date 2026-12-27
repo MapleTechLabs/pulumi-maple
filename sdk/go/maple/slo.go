@@ -30,6 +30,24 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
+//			pagerduty, err := maple.NewAlertDestination(ctx, "pagerduty", &maple.AlertDestinationArgs{
+//				Type:           pulumi.String("pagerduty"),
+//				Name:           pulumi.String("Primary on-call"),
+//				IntegrationKey: pulumi.Any(pagerdutyIntegrationKey),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			teamEmail, err := maple.NewAlertDestination(ctx, "team_email", &maple.AlertDestinationArgs{
+//				Type: pulumi.String("email"),
+//				Name: pulumi.String("Checkout team"),
+//				MemberUserIds: pulumi.StringArray{
+//					pulumi.String("user_2abc…"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
 //			tmpJSON0, err := json.Marshal(map[string]string{
 //				"type": "availability",
 //			})
@@ -37,18 +55,6 @@ import (
 //				return err
 //			}
 //			json0 := string(tmpJSON0)
-//			tmpJSON1, err := json.Marshal(map[string][]interface{}{
-//				"critical_destination_ids": []interface{}{
-//					pagerduty.Id,
-//				},
-//				"warning_destination_ids": []interface{}{
-//					teamEmail.Id,
-//				},
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			json1 := string(tmpJSON1)
 //			_, err = maple.NewSlo(ctx, "checkout_availability", &maple.SloArgs{
 //				Name:        pulumi.String("Checkout availability"),
 //				ServiceName: pulumi.String("checkout"),
@@ -57,7 +63,24 @@ import (
 //				},
 //				Sli:           pulumi.String(json0),
 //				TargetPercent: pulumi.Float64(99.9),
-//				Alerting:      pulumi.String(json1),
+//				Alerting: pulumi.All(pagerduty.ID(), teamEmail.ID()).ApplyT(func(_args []interface{}) (string, error) {
+//					pagerdutyId := _args[0].(pulumi.ID)
+//					teamEmailId := _args[1].(pulumi.ID)
+//					var _zero string
+//					tmpJSON1, err := json.Marshal(pulumi.IDArrayMap{
+//						"critical_destination_ids": pulumi.IDArray{
+//							pagerdutyId,
+//						},
+//						"warning_destination_ids": pulumi.IDArray{
+//							teamEmailId,
+//						},
+//					})
+//					if err != nil {
+//						return _zero, err
+//					}
+//					json1 := string(tmpJSON1)
+//					return json1, nil
+//				}).(pulumi.StringOutput),
 //			})
 //			if err != nil {
 //				return err
@@ -80,7 +103,7 @@ type Slo struct {
 
 	// The alert rule that evaluates the burn rate.
 	AlertRuleId pulumi.StringOutput `pulumi:"alertRuleId"`
-	// Burn rate alerts: `{ enabled, critical_destination_ids, warningDestinationIds }`. Fast burns page the critical destinations, slow burns the warning ones. Write it with `jsonencode(...)`.
+	// Burn rate alerts: `{ enabled, critical_destination_ids, warning_destination_ids }`. Fast burns page the critical destinations, slow burns the warning ones. Write it with `jsonencode(...)`.
 	Alerting pulumi.StringOutput `pulumi:"alerting"`
 	// Shown under the SLO name.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
@@ -90,7 +113,7 @@ type Slo struct {
 	Name pulumi.StringOutput `pulumi:"name"`
 	// The service the SLO measures.
 	ServiceName pulumi.StringOutput `pulumi:"serviceName"`
-	// What counts as a good request: `{ type = "availability" }` or `{ type = "latency", thresholdMs = 250 }`. `thresholdMs` is 50, 100, 250, 500, 1000, 2500, 5000 or 10000. Write it with `jsonencode(...)`.
+	// What counts as a good request: `{ type = "availability" }` or `{ type = "latency", threshold_ms = 250 }`. `threshold_ms` is 50, 100, 250, 500, 1000, 2500, 5000 or 10000. Write it with `jsonencode(...)`.
 	Sli pulumi.StringOutput `pulumi:"sli"`
 	// Share of good requests to keep, e.g. `99.9`.
 	TargetPercent pulumi.Float64Output `pulumi:"targetPercent"`
@@ -142,7 +165,7 @@ func GetSlo(ctx *pulumi.Context,
 type sloState struct {
 	// The alert rule that evaluates the burn rate.
 	AlertRuleId *string `pulumi:"alertRuleId"`
-	// Burn rate alerts: `{ enabled, critical_destination_ids, warningDestinationIds }`. Fast burns page the critical destinations, slow burns the warning ones. Write it with `jsonencode(...)`.
+	// Burn rate alerts: `{ enabled, critical_destination_ids, warning_destination_ids }`. Fast burns page the critical destinations, slow burns the warning ones. Write it with `jsonencode(...)`.
 	Alerting *string `pulumi:"alerting"`
 	// Shown under the SLO name.
 	Description *string `pulumi:"description"`
@@ -152,7 +175,7 @@ type sloState struct {
 	Name *string `pulumi:"name"`
 	// The service the SLO measures.
 	ServiceName *string `pulumi:"serviceName"`
-	// What counts as a good request: `{ type = "availability" }` or `{ type = "latency", thresholdMs = 250 }`. `thresholdMs` is 50, 100, 250, 500, 1000, 2500, 5000 or 10000. Write it with `jsonencode(...)`.
+	// What counts as a good request: `{ type = "availability" }` or `{ type = "latency", threshold_ms = 250 }`. `threshold_ms` is 50, 100, 250, 500, 1000, 2500, 5000 or 10000. Write it with `jsonencode(...)`.
 	Sli *string `pulumi:"sli"`
 	// Share of good requests to keep, e.g. `99.9`.
 	TargetPercent *float64 `pulumi:"targetPercent"`
@@ -163,7 +186,7 @@ type sloState struct {
 type SloState struct {
 	// The alert rule that evaluates the burn rate.
 	AlertRuleId pulumi.StringPtrInput
-	// Burn rate alerts: `{ enabled, critical_destination_ids, warningDestinationIds }`. Fast burns page the critical destinations, slow burns the warning ones. Write it with `jsonencode(...)`.
+	// Burn rate alerts: `{ enabled, critical_destination_ids, warning_destination_ids }`. Fast burns page the critical destinations, slow burns the warning ones. Write it with `jsonencode(...)`.
 	Alerting pulumi.StringPtrInput
 	// Shown under the SLO name.
 	Description pulumi.StringPtrInput
@@ -173,7 +196,7 @@ type SloState struct {
 	Name pulumi.StringPtrInput
 	// The service the SLO measures.
 	ServiceName pulumi.StringPtrInput
-	// What counts as a good request: `{ type = "availability" }` or `{ type = "latency", thresholdMs = 250 }`. `thresholdMs` is 50, 100, 250, 500, 1000, 2500, 5000 or 10000. Write it with `jsonencode(...)`.
+	// What counts as a good request: `{ type = "availability" }` or `{ type = "latency", threshold_ms = 250 }`. `threshold_ms` is 50, 100, 250, 500, 1000, 2500, 5000 or 10000. Write it with `jsonencode(...)`.
 	Sli pulumi.StringPtrInput
 	// Share of good requests to keep, e.g. `99.9`.
 	TargetPercent pulumi.Float64PtrInput
@@ -186,7 +209,7 @@ func (SloState) ElementType() reflect.Type {
 }
 
 type sloArgs struct {
-	// Burn rate alerts: `{ enabled, critical_destination_ids, warningDestinationIds }`. Fast burns page the critical destinations, slow burns the warning ones. Write it with `jsonencode(...)`.
+	// Burn rate alerts: `{ enabled, critical_destination_ids, warning_destination_ids }`. Fast burns page the critical destinations, slow burns the warning ones. Write it with `jsonencode(...)`.
 	Alerting *string `pulumi:"alerting"`
 	// Shown under the SLO name.
 	Description *string `pulumi:"description"`
@@ -196,7 +219,7 @@ type sloArgs struct {
 	Name string `pulumi:"name"`
 	// The service the SLO measures.
 	ServiceName string `pulumi:"serviceName"`
-	// What counts as a good request: `{ type = "availability" }` or `{ type = "latency", thresholdMs = 250 }`. `thresholdMs` is 50, 100, 250, 500, 1000, 2500, 5000 or 10000. Write it with `jsonencode(...)`.
+	// What counts as a good request: `{ type = "availability" }` or `{ type = "latency", threshold_ms = 250 }`. `threshold_ms` is 50, 100, 250, 500, 1000, 2500, 5000 or 10000. Write it with `jsonencode(...)`.
 	Sli string `pulumi:"sli"`
 	// Share of good requests to keep, e.g. `99.9`.
 	TargetPercent float64 `pulumi:"targetPercent"`
@@ -206,7 +229,7 @@ type sloArgs struct {
 
 // The set of arguments for constructing a Slo resource.
 type SloArgs struct {
-	// Burn rate alerts: `{ enabled, critical_destination_ids, warningDestinationIds }`. Fast burns page the critical destinations, slow burns the warning ones. Write it with `jsonencode(...)`.
+	// Burn rate alerts: `{ enabled, critical_destination_ids, warning_destination_ids }`. Fast burns page the critical destinations, slow burns the warning ones. Write it with `jsonencode(...)`.
 	Alerting pulumi.StringPtrInput
 	// Shown under the SLO name.
 	Description pulumi.StringPtrInput
@@ -216,7 +239,7 @@ type SloArgs struct {
 	Name pulumi.StringInput
 	// The service the SLO measures.
 	ServiceName pulumi.StringInput
-	// What counts as a good request: `{ type = "availability" }` or `{ type = "latency", thresholdMs = 250 }`. `thresholdMs` is 50, 100, 250, 500, 1000, 2500, 5000 or 10000. Write it with `jsonencode(...)`.
+	// What counts as a good request: `{ type = "availability" }` or `{ type = "latency", threshold_ms = 250 }`. `threshold_ms` is 50, 100, 250, 500, 1000, 2500, 5000 or 10000. Write it with `jsonencode(...)`.
 	Sli pulumi.StringInput
 	// Share of good requests to keep, e.g. `99.9`.
 	TargetPercent pulumi.Float64Input
@@ -316,7 +339,7 @@ func (o SloOutput) AlertRuleId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Slo) pulumi.StringOutput { return v.AlertRuleId }).(pulumi.StringOutput)
 }
 
-// Burn rate alerts: `{ enabled, critical_destination_ids, warningDestinationIds }`. Fast burns page the critical destinations, slow burns the warning ones. Write it with `jsonencode(...)`.
+// Burn rate alerts: `{ enabled, critical_destination_ids, warning_destination_ids }`. Fast burns page the critical destinations, slow burns the warning ones. Write it with `jsonencode(...)`.
 func (o SloOutput) Alerting() pulumi.StringOutput {
 	return o.ApplyT(func(v *Slo) pulumi.StringOutput { return v.Alerting }).(pulumi.StringOutput)
 }
@@ -341,7 +364,7 @@ func (o SloOutput) ServiceName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Slo) pulumi.StringOutput { return v.ServiceName }).(pulumi.StringOutput)
 }
 
-// What counts as a good request: `{ type = "availability" }` or `{ type = "latency", thresholdMs = 250 }`. `thresholdMs` is 50, 100, 250, 500, 1000, 2500, 5000 or 10000. Write it with `jsonencode(...)`.
+// What counts as a good request: `{ type = "availability" }` or `{ type = "latency", threshold_ms = 250 }`. `threshold_ms` is 50, 100, 250, 500, 1000, 2500, 5000 or 10000. Write it with `jsonencode(...)`.
 func (o SloOutput) Sli() pulumi.StringOutput {
 	return o.ApplyT(func(v *Slo) pulumi.StringOutput { return v.Sli }).(pulumi.StringOutput)
 }

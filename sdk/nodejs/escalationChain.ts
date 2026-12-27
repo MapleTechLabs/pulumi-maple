@@ -5,7 +5,7 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "./utilities";
 
 /**
- * Who gets notified, in order, until someone acknowledges an incident. Attach it to a `maple.AlertRule` with `escalationChainId` in `thresholds`. A chain a rule still uses cannot be deleted.
+ * Who gets notified, in order, until someone acknowledges an incident. Attach it to a `maple.AlertRule` with `escalation_chain_id` in `thresholds`. A chain a rule still uses cannot be deleted.
  *
  * ## Example Usage
  *
@@ -13,13 +13,35 @@ import * as utilities from "./utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as maple from "@maple-dev/pulumi";
  *
+ * const pagerduty = new maple.AlertDestination("pagerduty", {
+ *     type: "pagerduty",
+ *     name: "Primary on-call",
+ *     integrationKey: pagerdutyIntegrationKey,
+ * });
+ * const primary = new maple.OncallSchedule("primary", {
+ *     name: "Checkout",
+ *     timeZone: "Europe/Berlin",
+ *     layers: JSON.stringify([{
+ *         name: "Primary",
+ *         participants: [
+ *             "user_2abc…",
+ *             "user_2def…",
+ *         ],
+ *         rotation: {
+ *             kind: "weekly",
+ *             handoff_weekday: "mon",
+ *             handoff_time: "09:00",
+ *         },
+ *         starts_at: "2027-01-04T08:00:00Z",
+ *     }]),
+ * });
  * const checkout = new maple.EscalationChain("checkout", {
  *     name: "Checkout on-call",
- *     steps: JSON.stringify([
+ *     steps: pulumi.jsonStringify([
  *         {
  *             targets: [{
  *                 type: "schedule",
- *                 schedule_id: checkoutMapleOncallSchedule.id,
+ *                 schedule_id: primary.id,
  *             }],
  *             wait_minutes: 10,
  *         },
@@ -97,7 +119,7 @@ export class EscalationChain extends pulumi.CustomResource {
      */
     declare public readonly repeatCount: pulumi.Output<number>;
     /**
-     * The steps in order, a list of `{ targets, waitMinutes }`. A target is `{ type = "destination", destinationId }`, `{ type = "user", userId }` or `{ type = "schedule", scheduleId }`. Write it with `jsonencode(...)`.
+     * The steps in order, a list of `{ targets, wait_minutes }`. A target is `{ type = "destination", destination_id }`, `{ type = "user", user_id }` or `{ type = "schedule", schedule_id }`. Write it with `jsonencode(...)`.
      */
     declare public readonly steps: pulumi.Output<string>;
 
@@ -153,7 +175,7 @@ export interface EscalationChainState {
      */
     repeatCount?: pulumi.Input<number | undefined>;
     /**
-     * The steps in order, a list of `{ targets, waitMinutes }`. A target is `{ type = "destination", destinationId }`, `{ type = "user", userId }` or `{ type = "schedule", scheduleId }`. Write it with `jsonencode(...)`.
+     * The steps in order, a list of `{ targets, wait_minutes }`. A target is `{ type = "destination", destination_id }`, `{ type = "user", user_id }` or `{ type = "schedule", schedule_id }`. Write it with `jsonencode(...)`.
      */
     steps?: pulumi.Input<string | undefined>;
 }
@@ -175,7 +197,7 @@ export interface EscalationChainArgs {
      */
     repeatCount?: pulumi.Input<number | undefined>;
     /**
-     * The steps in order, a list of `{ targets, waitMinutes }`. A target is `{ type = "destination", destinationId }`, `{ type = "user", userId }` or `{ type = "schedule", scheduleId }`. Write it with `jsonencode(...)`.
+     * The steps in order, a list of `{ targets, wait_minutes }`. A target is `{ type = "destination", destination_id }`, `{ type = "user", user_id }` or `{ type = "schedule", schedule_id }`. Write it with `jsonencode(...)`.
      */
     steps: pulumi.Input<string>;
 }

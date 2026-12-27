@@ -76,7 +76,7 @@ import (
 type IngestRule struct {
 	pulumi.CustomResourceState
 
-	// `{ type = "drop", keepPercent }`, `{ type = "redact", keys, detectors, patterns, scopes, method }` or `{ type = "parse", steps }`. Write it with `jsonencode(...)`.
+	// `{ type = "drop", keep_percent }`, `{ type = "redact", keys, detectors, patterns, scopes, method }` or `{ type = "parse", steps }`. Write it with `jsonencode(...)`.
 	Action pulumi.StringOutput `pulumi:"action"`
 	// Conditions that must all match, a list of `{ field, key, op, value, values }`. Unset matches everything. Write it with `jsonencode(...)`.
 	Conditions pulumi.StringPtrOutput `pulumi:"conditions"`
@@ -129,7 +129,7 @@ func GetIngestRule(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering IngestRule resources.
 type ingestRuleState struct {
-	// `{ type = "drop", keepPercent }`, `{ type = "redact", keys, detectors, patterns, scopes, method }` or `{ type = "parse", steps }`. Write it with `jsonencode(...)`.
+	// `{ type = "drop", keep_percent }`, `{ type = "redact", keys, detectors, patterns, scopes, method }` or `{ type = "parse", steps }`. Write it with `jsonencode(...)`.
 	Action *string `pulumi:"action"`
 	// Conditions that must all match, a list of `{ field, key, op, value, values }`. Unset matches everything. Write it with `jsonencode(...)`.
 	Conditions *string `pulumi:"conditions"`
@@ -144,7 +144,7 @@ type ingestRuleState struct {
 }
 
 type IngestRuleState struct {
-	// `{ type = "drop", keepPercent }`, `{ type = "redact", keys, detectors, patterns, scopes, method }` or `{ type = "parse", steps }`. Write it with `jsonencode(...)`.
+	// `{ type = "drop", keep_percent }`, `{ type = "redact", keys, detectors, patterns, scopes, method }` or `{ type = "parse", steps }`. Write it with `jsonencode(...)`.
 	Action pulumi.StringPtrInput
 	// Conditions that must all match, a list of `{ field, key, op, value, values }`. Unset matches everything. Write it with `jsonencode(...)`.
 	Conditions pulumi.StringPtrInput
@@ -163,7 +163,7 @@ func (IngestRuleState) ElementType() reflect.Type {
 }
 
 type ingestRuleArgs struct {
-	// `{ type = "drop", keepPercent }`, `{ type = "redact", keys, detectors, patterns, scopes, method }` or `{ type = "parse", steps }`. Write it with `jsonencode(...)`.
+	// `{ type = "drop", keep_percent }`, `{ type = "redact", keys, detectors, patterns, scopes, method }` or `{ type = "parse", steps }`. Write it with `jsonencode(...)`.
 	Action string `pulumi:"action"`
 	// Conditions that must all match, a list of `{ field, key, op, value, values }`. Unset matches everything. Write it with `jsonencode(...)`.
 	Conditions *string `pulumi:"conditions"`
@@ -179,7 +179,7 @@ type ingestRuleArgs struct {
 
 // The set of arguments for constructing a IngestRule resource.
 type IngestRuleArgs struct {
-	// `{ type = "drop", keepPercent }`, `{ type = "redact", keys, detectors, patterns, scopes, method }` or `{ type = "parse", steps }`. Write it with `jsonencode(...)`.
+	// `{ type = "drop", keep_percent }`, `{ type = "redact", keys, detectors, patterns, scopes, method }` or `{ type = "parse", steps }`. Write it with `jsonencode(...)`.
 	Action pulumi.StringInput
 	// Conditions that must all match, a list of `{ field, key, op, value, values }`. Unset matches everything. Write it with `jsonencode(...)`.
 	Conditions pulumi.StringPtrInput
@@ -280,7 +280,7 @@ func (o IngestRuleOutput) ToIngestRuleOutputWithContext(ctx context.Context) Ing
 	return o
 }
 
-// `{ type = "drop", keepPercent }`, `{ type = "redact", keys, detectors, patterns, scopes, method }` or `{ type = "parse", steps }`. Write it with `jsonencode(...)`.
+// `{ type = "drop", keep_percent }`, `{ type = "redact", keys, detectors, patterns, scopes, method }` or `{ type = "parse", steps }`. Write it with `jsonencode(...)`.
 func (o IngestRuleOutput) Action() pulumi.StringOutput {
 	return o.ApplyT(func(v *IngestRule) pulumi.StringOutput { return v.Action }).(pulumi.StringOutput)
 }

@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Who gets notified, in order, until someone acknowledges an incident. Attach it to a `AlertRule` with `escalationChainId` in `thresholds`. A chain a rule still uses cannot be deleted.
+// Who gets notified, in order, until someone acknowledges an incident. Attach it to a `AlertRule` with `escalation_chain_id` in `thresholds`. A chain a rule still uses cannot be deleted.
 //
 // ## Example Usage
 //
@@ -30,33 +30,73 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			tmpJSON0, err := json.Marshal([]interface{}{
+//			pagerduty, err := maple.NewAlertDestination(ctx, "pagerduty", &maple.AlertDestinationArgs{
+//				Type:           pulumi.String("pagerduty"),
+//				Name:           pulumi.String("Primary on-call"),
+//				IntegrationKey: pulumi.Any(pagerdutyIntegrationKey),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			tmpJSON0, err := json.Marshal([]map[string]interface{}{
 //				map[string]interface{}{
-//					"targets": []map[string]interface{}{
-//						map[string]interface{}{
-//							"type":        "schedule",
-//							"schedule_id": checkoutMapleOncallSchedule.Id,
-//						},
+//					"name": "Primary",
+//					"participants": []string{
+//						"user_2abc…",
+//						"user_2def…",
 //					},
-//					"wait_minutes": 10,
-//				},
-//				map[string]interface{}{
-//					"targets": []map[string]interface{}{
-//						map[string]interface{}{
-//							"type":           "destination",
-//							"destination_id": pagerduty.Id,
-//						},
+//					"rotation": map[string]string{
+//						"kind":            "weekly",
+//						"handoff_weekday": "mon",
+//						"handoff_time":    "09:00",
 //					},
-//					"wait_minutes": 15,
+//					"starts_at": "2027-01-04T08:00:00Z",
 //				},
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			json0 := string(tmpJSON0)
+//			primary, err := maple.NewOncallSchedule(ctx, "primary", &maple.OncallScheduleArgs{
+//				Name:     pulumi.String("Checkout"),
+//				TimeZone: pulumi.String("Europe/Berlin"),
+//				Layers:   pulumi.String(json0),
+//			})
+//			if err != nil {
+//				return err
+//			}
 //			checkout, err := maple.NewEscalationChain(ctx, "checkout", &maple.EscalationChainArgs{
-//				Name:        pulumi.String("Checkout on-call"),
-//				Steps:       pulumi.String(json0),
+//				Name: pulumi.String("Checkout on-call"),
+//				Steps: pulumi.All(primary.ID(), pagerduty.ID()).ApplyT(func(_args []interface{}) (string, error) {
+//					primaryId := _args[0].(pulumi.ID)
+//					pagerdutyId := _args[1].(pulumi.ID)
+//					var _zero string
+//					tmpJSON1, err := json.Marshal([]interface{}{
+//						map[string]interface{}{
+//							"targets": []map[string]interface{}{
+//								map[string]interface{}{
+//									"type":        "schedule",
+//									"schedule_id": primaryId,
+//								},
+//							},
+//							"wait_minutes": 10,
+//						},
+//						map[string]interface{}{
+//							"targets": []map[string]interface{}{
+//								map[string]interface{}{
+//									"type":           "destination",
+//									"destination_id": pagerdutyId,
+//								},
+//							},
+//							"wait_minutes": 15,
+//						},
+//					})
+//					if err != nil {
+//						return _zero, err
+//					}
+//					json1 := string(tmpJSON1)
+//					return json1, nil
+//				}).(pulumi.StringOutput),
 //				RepeatCount: pulumi.Int(1),
 //			})
 //			if err != nil {
@@ -72,7 +112,7 @@ import (
 //				},
 //				Thresholds: checkout.ID().ApplyT(func(id pulumi.ID) (pulumi.String, error) {
 //					var _zero pulumi.String
-//					tmpJSON1, err := json.Marshal([]map[string]interface{}{
+//					tmpJSON2, err := json.Marshal([]map[string]interface{}{
 //						map[string]interface{}{
 //							"severity":            "critical",
 //							"value":               0.05,
@@ -83,8 +123,8 @@ import (
 //					if err != nil {
 //						return _zero, err
 //					}
-//					json1 := string(tmpJSON1)
-//					return pulumi.String(json1), nil
+//					json2 := string(tmpJSON2)
+//					return pulumi.String(json2), nil
 //				}).(pulumi.StringOutput),
 //			})
 //			if err != nil {
@@ -112,7 +152,7 @@ type EscalationChain struct {
 	Name pulumi.StringOutput `pulumi:"name"`
 	// Extra passes over the whole chain after the first.
 	RepeatCount pulumi.IntOutput `pulumi:"repeatCount"`
-	// The steps in order, a list of `{ targets, waitMinutes }`. A target is `{ type = "destination", destinationId }`, `{ type = "user", userId }` or `{ type = "schedule", scheduleId }`. Write it with `jsonencode(...)`.
+	// The steps in order, a list of `{ targets, wait_minutes }`. A target is `{ type = "destination", destination_id }`, `{ type = "user", user_id }` or `{ type = "schedule", schedule_id }`. Write it with `jsonencode(...)`.
 	Steps pulumi.StringOutput `pulumi:"steps"`
 }
 
@@ -158,7 +198,7 @@ type escalationChainState struct {
 	Name *string `pulumi:"name"`
 	// Extra passes over the whole chain after the first.
 	RepeatCount *int `pulumi:"repeatCount"`
-	// The steps in order, a list of `{ targets, waitMinutes }`. A target is `{ type = "destination", destinationId }`, `{ type = "user", userId }` or `{ type = "schedule", scheduleId }`. Write it with `jsonencode(...)`.
+	// The steps in order, a list of `{ targets, wait_minutes }`. A target is `{ type = "destination", destination_id }`, `{ type = "user", user_id }` or `{ type = "schedule", schedule_id }`. Write it with `jsonencode(...)`.
 	Steps *string `pulumi:"steps"`
 }
 
@@ -169,7 +209,7 @@ type EscalationChainState struct {
 	Name pulumi.StringPtrInput
 	// Extra passes over the whole chain after the first.
 	RepeatCount pulumi.IntPtrInput
-	// The steps in order, a list of `{ targets, waitMinutes }`. A target is `{ type = "destination", destinationId }`, `{ type = "user", userId }` or `{ type = "schedule", scheduleId }`. Write it with `jsonencode(...)`.
+	// The steps in order, a list of `{ targets, wait_minutes }`. A target is `{ type = "destination", destination_id }`, `{ type = "user", user_id }` or `{ type = "schedule", schedule_id }`. Write it with `jsonencode(...)`.
 	Steps pulumi.StringPtrInput
 }
 
@@ -184,7 +224,7 @@ type escalationChainArgs struct {
 	Name string `pulumi:"name"`
 	// Extra passes over the whole chain after the first.
 	RepeatCount *int `pulumi:"repeatCount"`
-	// The steps in order, a list of `{ targets, waitMinutes }`. A target is `{ type = "destination", destinationId }`, `{ type = "user", userId }` or `{ type = "schedule", scheduleId }`. Write it with `jsonencode(...)`.
+	// The steps in order, a list of `{ targets, wait_minutes }`. A target is `{ type = "destination", destination_id }`, `{ type = "user", user_id }` or `{ type = "schedule", schedule_id }`. Write it with `jsonencode(...)`.
 	Steps string `pulumi:"steps"`
 }
 
@@ -196,7 +236,7 @@ type EscalationChainArgs struct {
 	Name pulumi.StringInput
 	// Extra passes over the whole chain after the first.
 	RepeatCount pulumi.IntPtrInput
-	// The steps in order, a list of `{ targets, waitMinutes }`. A target is `{ type = "destination", destinationId }`, `{ type = "user", userId }` or `{ type = "schedule", scheduleId }`. Write it with `jsonencode(...)`.
+	// The steps in order, a list of `{ targets, wait_minutes }`. A target is `{ type = "destination", destination_id }`, `{ type = "user", user_id }` or `{ type = "schedule", schedule_id }`. Write it with `jsonencode(...)`.
 	Steps pulumi.StringInput
 }
 
@@ -302,7 +342,7 @@ func (o EscalationChainOutput) RepeatCount() pulumi.IntOutput {
 	return o.ApplyT(func(v *EscalationChain) pulumi.IntOutput { return v.RepeatCount }).(pulumi.IntOutput)
 }
 
-// The steps in order, a list of `{ targets, waitMinutes }`. A target is `{ type = "destination", destinationId }`, `{ type = "user", userId }` or `{ type = "schedule", scheduleId }`. Write it with `jsonencode(...)`.
+// The steps in order, a list of `{ targets, wait_minutes }`. A target is `{ type = "destination", destination_id }`, `{ type = "user", user_id }` or `{ type = "schedule", schedule_id }`. Write it with `jsonencode(...)`.
 func (o EscalationChainOutput) Steps() pulumi.StringOutput {
 	return o.ApplyT(func(v *EscalationChain) pulumi.StringOutput { return v.Steps }).(pulumi.StringOutput)
 }

@@ -75,7 +75,7 @@ type OncallSchedule struct {
 
 	// Free-form notes.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// The layers, bottom first, a list of `{ name, participants, rotation, starts_at, restrictions }`. `participants` are `user_…` IDs. `rotation` is `{ kind = "daily", handoffTime }`, `{ kind = "weekly", handoffWeekday = "mon", handoffTime = "09:00" }` or `{ kind = "custom", lengthHours }`. `restrictions` limits the layer to weekly windows of `{ weekdays, start_time, endTime }`. Write it with `jsonencode(...)`.
+	// The layers, bottom first, a list of `{ name, participants, rotation, starts_at, restrictions }`. `participants` are `user_…` IDs. `rotation` is `{ kind = "daily", handoff_time }`, `{ kind = "weekly", handoff_weekday = "mon", handoff_time = "09:00" }` or `{ kind = "custom", length_hours }`. `restrictions` limits the layer to weekly windows of `{ weekdays, start_time, end_time }`. Write it with `jsonencode(...)`.
 	Layers pulumi.StringOutput `pulumi:"layers"`
 	// Display name.
 	Name pulumi.StringOutput `pulumi:"name"`
@@ -124,7 +124,7 @@ func GetOncallSchedule(ctx *pulumi.Context,
 type oncallScheduleState struct {
 	// Free-form notes.
 	Description *string `pulumi:"description"`
-	// The layers, bottom first, a list of `{ name, participants, rotation, starts_at, restrictions }`. `participants` are `user_…` IDs. `rotation` is `{ kind = "daily", handoffTime }`, `{ kind = "weekly", handoffWeekday = "mon", handoffTime = "09:00" }` or `{ kind = "custom", lengthHours }`. `restrictions` limits the layer to weekly windows of `{ weekdays, start_time, endTime }`. Write it with `jsonencode(...)`.
+	// The layers, bottom first, a list of `{ name, participants, rotation, starts_at, restrictions }`. `participants` are `user_…` IDs. `rotation` is `{ kind = "daily", handoff_time }`, `{ kind = "weekly", handoff_weekday = "mon", handoff_time = "09:00" }` or `{ kind = "custom", length_hours }`. `restrictions` limits the layer to weekly windows of `{ weekdays, start_time, end_time }`. Write it with `jsonencode(...)`.
 	Layers *string `pulumi:"layers"`
 	// Display name.
 	Name *string `pulumi:"name"`
@@ -135,7 +135,7 @@ type oncallScheduleState struct {
 type OncallScheduleState struct {
 	// Free-form notes.
 	Description pulumi.StringPtrInput
-	// The layers, bottom first, a list of `{ name, participants, rotation, starts_at, restrictions }`. `participants` are `user_…` IDs. `rotation` is `{ kind = "daily", handoffTime }`, `{ kind = "weekly", handoffWeekday = "mon", handoffTime = "09:00" }` or `{ kind = "custom", lengthHours }`. `restrictions` limits the layer to weekly windows of `{ weekdays, start_time, endTime }`. Write it with `jsonencode(...)`.
+	// The layers, bottom first, a list of `{ name, participants, rotation, starts_at, restrictions }`. `participants` are `user_…` IDs. `rotation` is `{ kind = "daily", handoff_time }`, `{ kind = "weekly", handoff_weekday = "mon", handoff_time = "09:00" }` or `{ kind = "custom", length_hours }`. `restrictions` limits the layer to weekly windows of `{ weekdays, start_time, end_time }`. Write it with `jsonencode(...)`.
 	Layers pulumi.StringPtrInput
 	// Display name.
 	Name pulumi.StringPtrInput
@@ -150,7 +150,7 @@ func (OncallScheduleState) ElementType() reflect.Type {
 type oncallScheduleArgs struct {
 	// Free-form notes.
 	Description *string `pulumi:"description"`
-	// The layers, bottom first, a list of `{ name, participants, rotation, starts_at, restrictions }`. `participants` are `user_…` IDs. `rotation` is `{ kind = "daily", handoffTime }`, `{ kind = "weekly", handoffWeekday = "mon", handoffTime = "09:00" }` or `{ kind = "custom", lengthHours }`. `restrictions` limits the layer to weekly windows of `{ weekdays, start_time, endTime }`. Write it with `jsonencode(...)`.
+	// The layers, bottom first, a list of `{ name, participants, rotation, starts_at, restrictions }`. `participants` are `user_…` IDs. `rotation` is `{ kind = "daily", handoff_time }`, `{ kind = "weekly", handoff_weekday = "mon", handoff_time = "09:00" }` or `{ kind = "custom", length_hours }`. `restrictions` limits the layer to weekly windows of `{ weekdays, start_time, end_time }`. Write it with `jsonencode(...)`.
 	Layers string `pulumi:"layers"`
 	// Display name.
 	Name string `pulumi:"name"`
@@ -162,7 +162,7 @@ type oncallScheduleArgs struct {
 type OncallScheduleArgs struct {
 	// Free-form notes.
 	Description pulumi.StringPtrInput
-	// The layers, bottom first, a list of `{ name, participants, rotation, starts_at, restrictions }`. `participants` are `user_…` IDs. `rotation` is `{ kind = "daily", handoffTime }`, `{ kind = "weekly", handoffWeekday = "mon", handoffTime = "09:00" }` or `{ kind = "custom", lengthHours }`. `restrictions` limits the layer to weekly windows of `{ weekdays, start_time, endTime }`. Write it with `jsonencode(...)`.
+	// The layers, bottom first, a list of `{ name, participants, rotation, starts_at, restrictions }`. `participants` are `user_…` IDs. `rotation` is `{ kind = "daily", handoff_time }`, `{ kind = "weekly", handoff_weekday = "mon", handoff_time = "09:00" }` or `{ kind = "custom", length_hours }`. `restrictions` limits the layer to weekly windows of `{ weekdays, start_time, end_time }`. Write it with `jsonencode(...)`.
 	Layers pulumi.StringInput
 	// Display name.
 	Name pulumi.StringInput
@@ -262,7 +262,7 @@ func (o OncallScheduleOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OncallSchedule) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// The layers, bottom first, a list of `{ name, participants, rotation, starts_at, restrictions }`. `participants` are `user_…` IDs. `rotation` is `{ kind = "daily", handoffTime }`, `{ kind = "weekly", handoffWeekday = "mon", handoffTime = "09:00" }` or `{ kind = "custom", lengthHours }`. `restrictions` limits the layer to weekly windows of `{ weekdays, start_time, endTime }`. Write it with `jsonencode(...)`.
+// The layers, bottom first, a list of `{ name, participants, rotation, starts_at, restrictions }`. `participants` are `user_…` IDs. `rotation` is `{ kind = "daily", handoff_time }`, `{ kind = "weekly", handoff_weekday = "mon", handoff_time = "09:00" }` or `{ kind = "custom", length_hours }`. `restrictions` limits the layer to weekly windows of `{ weekdays, start_time, end_time }`. Write it with `jsonencode(...)`.
 func (o OncallScheduleOutput) Layers() pulumi.StringOutput {
 	return o.ApplyT(func(v *OncallSchedule) pulumi.StringOutput { return v.Layers }).(pulumi.StringOutput)
 }

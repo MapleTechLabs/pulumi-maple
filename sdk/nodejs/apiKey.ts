@@ -88,7 +88,7 @@ export class ApiKey extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * Any value; changing it rolls the key: Maple revokes it and issues a replacement with the same name, description, kind and scopes, a new ID and a new secret. For example the `id` of a `timeRotating` resource.
+     * Any value; changing it rolls the key: Maple revokes it and issues a replacement with the same name, description, kind and scopes, a new ID and a new secret. For example the `id` of a `time_rotating` resource.
      */
     declare public readonly rotate: pulumi.Output<string | undefined>;
     /**
@@ -173,7 +173,7 @@ export interface ApiKeyState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * Any value; changing it rolls the key: Maple revokes it and issues a replacement with the same name, description, kind and scopes, a new ID and a new secret. For example the `id` of a `timeRotating` resource.
+     * Any value; changing it rolls the key: Maple revokes it and issues a replacement with the same name, description, kind and scopes, a new ID and a new secret. For example the `id` of a `time_rotating` resource.
      */
     rotate?: pulumi.Input<string | undefined>;
     /**
@@ -207,7 +207,7 @@ export interface ApiKeyArgs {
      */
     name: pulumi.Input<string>;
     /**
-     * Any value; changing it rolls the key: Maple revokes it and issues a replacement with the same name, description, kind and scopes, a new ID and a new secret. For example the `id` of a `timeRotating` resource.
+     * Any value; changing it rolls the key: Maple revokes it and issues a replacement with the same name, description, kind and scopes, a new ID and a new secret. For example the `id` of a `time_rotating` resource.
      */
     rotate?: pulumi.Input<string | undefined>;
     /**

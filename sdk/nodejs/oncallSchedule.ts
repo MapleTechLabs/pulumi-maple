@@ -73,7 +73,7 @@ export class OncallSchedule extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * The layers, bottom first, a list of `{ name, participants, rotation, starts_at, restrictions }`. `participants` are `user_…` IDs. `rotation` is `{ kind = "daily", handoffTime }`, `{ kind = "weekly", handoffWeekday = "mon", handoffTime = "09:00" }` or `{ kind = "custom", lengthHours }`. `restrictions` limits the layer to weekly windows of `{ weekdays, start_time, endTime }`. Write it with `jsonencode(...)`.
+     * The layers, bottom first, a list of `{ name, participants, rotation, starts_at, restrictions }`. `participants` are `user_…` IDs. `rotation` is `{ kind = "daily", handoff_time }`, `{ kind = "weekly", handoff_weekday = "mon", handoff_time = "09:00" }` or `{ kind = "custom", length_hours }`. `restrictions` limits the layer to weekly windows of `{ weekdays, start_time, end_time }`. Write it with `jsonencode(...)`.
      */
     declare public readonly layers: pulumi.Output<string>;
     /**
@@ -132,7 +132,7 @@ export interface OncallScheduleState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The layers, bottom first, a list of `{ name, participants, rotation, starts_at, restrictions }`. `participants` are `user_…` IDs. `rotation` is `{ kind = "daily", handoffTime }`, `{ kind = "weekly", handoffWeekday = "mon", handoffTime = "09:00" }` or `{ kind = "custom", lengthHours }`. `restrictions` limits the layer to weekly windows of `{ weekdays, start_time, endTime }`. Write it with `jsonencode(...)`.
+     * The layers, bottom first, a list of `{ name, participants, rotation, starts_at, restrictions }`. `participants` are `user_…` IDs. `rotation` is `{ kind = "daily", handoff_time }`, `{ kind = "weekly", handoff_weekday = "mon", handoff_time = "09:00" }` or `{ kind = "custom", length_hours }`. `restrictions` limits the layer to weekly windows of `{ weekdays, start_time, end_time }`. Write it with `jsonencode(...)`.
      */
     layers?: pulumi.Input<string | undefined>;
     /**
@@ -154,7 +154,7 @@ export interface OncallScheduleArgs {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The layers, bottom first, a list of `{ name, participants, rotation, starts_at, restrictions }`. `participants` are `user_…` IDs. `rotation` is `{ kind = "daily", handoffTime }`, `{ kind = "weekly", handoffWeekday = "mon", handoffTime = "09:00" }` or `{ kind = "custom", lengthHours }`. `restrictions` limits the layer to weekly windows of `{ weekdays, start_time, endTime }`. Write it with `jsonencode(...)`.
+     * The layers, bottom first, a list of `{ name, participants, rotation, starts_at, restrictions }`. `participants` are `user_…` IDs. `rotation` is `{ kind = "daily", handoff_time }`, `{ kind = "weekly", handoff_weekday = "mon", handoff_time = "09:00" }` or `{ kind = "custom", length_hours }`. `restrictions` limits the layer to weekly windows of `{ weekdays, start_time, end_time }`. Write it with `jsonencode(...)`.
      */
     layers: pulumi.Input<string>;
     /**

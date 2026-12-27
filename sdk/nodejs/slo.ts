@@ -13,6 +13,16 @@ import * as utilities from "./utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as maple from "@maple-dev/pulumi";
  *
+ * const pagerduty = new maple.AlertDestination("pagerduty", {
+ *     type: "pagerduty",
+ *     name: "Primary on-call",
+ *     integrationKey: pagerdutyIntegrationKey,
+ * });
+ * const teamEmail = new maple.AlertDestination("team_email", {
+ *     type: "email",
+ *     name: "Checkout team",
+ *     memberUserIds: ["user_2abc…"],
+ * });
  * const checkoutAvailability = new maple.Slo("checkout_availability", {
  *     name: "Checkout availability",
  *     serviceName: "checkout",
@@ -21,7 +31,7 @@ import * as utilities from "./utilities";
  *         type: "availability",
  *     }),
  *     targetPercent: 99.9,
- *     alerting: JSON.stringify({
+ *     alerting: pulumi.jsonStringify({
  *         critical_destination_ids: [pagerduty.id],
  *         warning_destination_ids: [teamEmail.id],
  *     }),
@@ -69,7 +79,7 @@ export class Slo extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly alertRuleId: pulumi.Output<string>;
     /**
-     * Burn rate alerts: `{ enabled, critical_destination_ids, warningDestinationIds }`. Fast burns page the critical destinations, slow burns the warning ones. Write it with `jsonencode(...)`.
+     * Burn rate alerts: `{ enabled, critical_destination_ids, warning_destination_ids }`. Fast burns page the critical destinations, slow burns the warning ones. Write it with `jsonencode(...)`.
      */
     declare public readonly alerting: pulumi.Output<string>;
     /**
@@ -89,7 +99,7 @@ export class Slo extends pulumi.CustomResource {
      */
     declare public readonly serviceName: pulumi.Output<string>;
     /**
-     * What counts as a good request: `{ type = "availability" }` or `{ type = "latency", thresholdMs = 250 }`. `thresholdMs` is 50, 100, 250, 500, 1000, 2500, 5000 or 10000. Write it with `jsonencode(...)`.
+     * What counts as a good request: `{ type = "availability" }` or `{ type = "latency", threshold_ms = 250 }`. `threshold_ms` is 50, 100, 250, 500, 1000, 2500, 5000 or 10000. Write it with `jsonencode(...)`.
      */
     declare public readonly sli: pulumi.Output<string>;
     /**
@@ -161,7 +171,7 @@ export interface SloState {
      */
     alertRuleId?: pulumi.Input<string | undefined>;
     /**
-     * Burn rate alerts: `{ enabled, critical_destination_ids, warningDestinationIds }`. Fast burns page the critical destinations, slow burns the warning ones. Write it with `jsonencode(...)`.
+     * Burn rate alerts: `{ enabled, critical_destination_ids, warning_destination_ids }`. Fast burns page the critical destinations, slow burns the warning ones. Write it with `jsonencode(...)`.
      */
     alerting?: pulumi.Input<string | undefined>;
     /**
@@ -181,7 +191,7 @@ export interface SloState {
      */
     serviceName?: pulumi.Input<string | undefined>;
     /**
-     * What counts as a good request: `{ type = "availability" }` or `{ type = "latency", thresholdMs = 250 }`. `thresholdMs` is 50, 100, 250, 500, 1000, 2500, 5000 or 10000. Write it with `jsonencode(...)`.
+     * What counts as a good request: `{ type = "availability" }` or `{ type = "latency", threshold_ms = 250 }`. `threshold_ms` is 50, 100, 250, 500, 1000, 2500, 5000 or 10000. Write it with `jsonencode(...)`.
      */
     sli?: pulumi.Input<string | undefined>;
     /**
@@ -199,7 +209,7 @@ export interface SloState {
  */
 export interface SloArgs {
     /**
-     * Burn rate alerts: `{ enabled, critical_destination_ids, warningDestinationIds }`. Fast burns page the critical destinations, slow burns the warning ones. Write it with `jsonencode(...)`.
+     * Burn rate alerts: `{ enabled, critical_destination_ids, warning_destination_ids }`. Fast burns page the critical destinations, slow burns the warning ones. Write it with `jsonencode(...)`.
      */
     alerting?: pulumi.Input<string | undefined>;
     /**
@@ -219,7 +229,7 @@ export interface SloArgs {
      */
     serviceName: pulumi.Input<string>;
     /**
-     * What counts as a good request: `{ type = "availability" }` or `{ type = "latency", thresholdMs = 250 }`. `thresholdMs` is 50, 100, 250, 500, 1000, 2500, 5000 or 10000. Write it with `jsonencode(...)`.
+     * What counts as a good request: `{ type = "availability" }` or `{ type = "latency", threshold_ms = 250 }`. `threshold_ms` is 50, 100, 250, 500, 1000, 2500, 5000 or 10000. Write it with `jsonencode(...)`.
      */
     sli: pulumi.Input<string>;
     /**

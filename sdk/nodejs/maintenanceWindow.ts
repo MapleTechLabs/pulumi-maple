@@ -81,7 +81,7 @@ export class MaintenanceWindow extends pulumi.CustomResource {
      */
     declare public readonly reason: pulumi.Output<string | undefined>;
     /**
-     * `{ type = "once", starts_at, endsAt }` or `{ type = "weekly", time_zone, days, start_time, durationMinutes }`. Write it with `jsonencode(...)`.
+     * `{ type = "once", starts_at, ends_at }` or `{ type = "weekly", time_zone, days, start_time, duration_minutes }`. Write it with `jsonencode(...)`.
      */
     declare public readonly schedule: pulumi.Output<string>;
 
@@ -146,7 +146,7 @@ export interface MaintenanceWindowState {
      */
     reason?: pulumi.Input<string | undefined>;
     /**
-     * `{ type = "once", starts_at, endsAt }` or `{ type = "weekly", time_zone, days, start_time, durationMinutes }`. Write it with `jsonencode(...)`.
+     * `{ type = "once", starts_at, ends_at }` or `{ type = "weekly", time_zone, days, start_time, duration_minutes }`. Write it with `jsonencode(...)`.
      */
     schedule?: pulumi.Input<string | undefined>;
 }
@@ -172,7 +172,7 @@ export interface MaintenanceWindowArgs {
      */
     reason?: pulumi.Input<string | undefined>;
     /**
-     * `{ type = "once", starts_at, endsAt }` or `{ type = "weekly", time_zone, days, start_time, durationMinutes }`. Write it with `jsonencode(...)`.
+     * `{ type = "once", starts_at, ends_at }` or `{ type = "weekly", time_zone, days, start_time, duration_minutes }`. Write it with `jsonencode(...)`.
      */
     schedule: pulumi.Input<string>;
 }
