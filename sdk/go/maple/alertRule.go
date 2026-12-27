@@ -107,7 +107,7 @@ type AlertRule struct {
 	ApdexThresholdMs pulumi.Float64PtrOutput `pulumi:"apdexThresholdMs"`
 	// Fire on `consecutiveBreachesRequired` breaches out of this many evaluations instead of in a row (up to 30).
 	BreachesOutOf pulumi.IntPtrOutput `pulumi:"breachesOutOf"`
-	// `gt`, `gte`, `lt`, `lte`, `eq`, `neq`, `between` or `notBetween`.
+	// `gt`, `gte`, `lt`, `lte`, `eq`, `neq`, `between` or `not_between`.
 	Comparator pulumi.StringOutput `pulumi:"comparator"`
 	// Breaching evaluations in a row before the rule fires.
 	ConsecutiveBreachesRequired pulumi.IntOutput `pulumi:"consecutiveBreachesRequired"`
@@ -133,11 +133,11 @@ type AlertRule struct {
 	Notes pulumi.StringPtrOutput `pulumi:"notes"`
 	// Custom notification `title` and `body`, with optional per-channel `overrides`. Write it with `jsonencode(...)`.
 	NotificationTemplate pulumi.StringPtrOutput `pulumi:"notificationTemplate"`
-	// `builderQuery`: the query builder draft, as the dashboard's query builder saves it. Write it with `jsonencode(...)`.
+	// `builder_query`: the query builder draft, as the dashboard's query builder saves it. Write it with `jsonencode(...)`.
 	QueryBuilderDraft pulumi.StringPtrOutput `pulumi:"queryBuilderDraft"`
-	// `rawQuery`: how rows reduce to one value: `identity`, `sum`, `avg`, `min` or `max`.
+	// `raw_query`: how rows reduce to one value: `identity`, `sum`, `avg`, `min` or `max`.
 	RawQueryReducer pulumi.StringPtrOutput `pulumi:"rawQueryReducer"`
-	// `rawQuery`: the SQL to evaluate.
+	// `raw_query`: the SQL to evaluate.
 	RawQuerySql pulumi.StringPtrOutput `pulumi:"rawQuerySql"`
 	// Re-send notifications for an open incident this often.
 	RenotifyIntervalMinutes pulumi.IntOutput `pulumi:"renotifyIntervalMinutes"`
@@ -145,15 +145,15 @@ type AlertRule struct {
 	ServiceNames pulumi.StringArrayOutput `pulumi:"serviceNames"`
 	// `warning` or `critical`. Derived from `thresholds` when those are set.
 	Severity pulumi.StringOutput `pulumi:"severity"`
-	// What the rule measures: `errorRate`, `p95Latency`, `p99Latency`, `apdex`, `throughput`, `builderQuery`, `rawQuery` or `uptime`.
+	// What the rule measures: `error_rate`, `p95_latency`, `p99_latency`, `apdex`, `throughput`, `builder_query`, `raw_query` or `uptime`.
 	SignalType pulumi.StringOutput `pulumi:"signalType"`
 	// Up to 20 lowercase tags.
 	Tags pulumi.StringArrayOutput `pulumi:"tags"`
 	// Breach threshold. Error rates are 0 to 1 ratios.
 	Threshold pulumi.Float64Output `pulumi:"threshold"`
-	// Upper bound for `between` and `notBetween`.
+	// Upper bound for `between` and `not_between`.
 	ThresholdUpper pulumi.Float64PtrOutput `pulumi:"thresholdUpper"`
-	// Tiered thresholds, one per severity, as an alternative to `severity` + `threshold`: a list of `{ severity, value, upper, recovery_value, destinationIds }`. Read back from the API when unset. Write it with `jsonencode(...)`.
+	// Tiered thresholds, one per severity, as an alternative to `severity` + `threshold`: a list of `{ severity, value, upper, recovery_value, destination_ids, escalation_chain_id }`. Set `escalation_chain_id = null` to detach a chain; leaving it out keeps the current one. Read back from the API when unset. Write it with `jsonencode(...)`.
 	Thresholds pulumi.StringOutput `pulumi:"thresholds"`
 	// Evaluation window, up to 1440.
 	WindowMinutes pulumi.IntOutput `pulumi:"windowMinutes"`
@@ -207,7 +207,7 @@ type alertRuleState struct {
 	ApdexThresholdMs *float64 `pulumi:"apdexThresholdMs"`
 	// Fire on `consecutiveBreachesRequired` breaches out of this many evaluations instead of in a row (up to 30).
 	BreachesOutOf *int `pulumi:"breachesOutOf"`
-	// `gt`, `gte`, `lt`, `lte`, `eq`, `neq`, `between` or `notBetween`.
+	// `gt`, `gte`, `lt`, `lte`, `eq`, `neq`, `between` or `not_between`.
 	Comparator *string `pulumi:"comparator"`
 	// Breaching evaluations in a row before the rule fires.
 	ConsecutiveBreachesRequired *int `pulumi:"consecutiveBreachesRequired"`
@@ -233,11 +233,11 @@ type alertRuleState struct {
 	Notes *string `pulumi:"notes"`
 	// Custom notification `title` and `body`, with optional per-channel `overrides`. Write it with `jsonencode(...)`.
 	NotificationTemplate *string `pulumi:"notificationTemplate"`
-	// `builderQuery`: the query builder draft, as the dashboard's query builder saves it. Write it with `jsonencode(...)`.
+	// `builder_query`: the query builder draft, as the dashboard's query builder saves it. Write it with `jsonencode(...)`.
 	QueryBuilderDraft *string `pulumi:"queryBuilderDraft"`
-	// `rawQuery`: how rows reduce to one value: `identity`, `sum`, `avg`, `min` or `max`.
+	// `raw_query`: how rows reduce to one value: `identity`, `sum`, `avg`, `min` or `max`.
 	RawQueryReducer *string `pulumi:"rawQueryReducer"`
-	// `rawQuery`: the SQL to evaluate.
+	// `raw_query`: the SQL to evaluate.
 	RawQuerySql *string `pulumi:"rawQuerySql"`
 	// Re-send notifications for an open incident this often.
 	RenotifyIntervalMinutes *int `pulumi:"renotifyIntervalMinutes"`
@@ -245,15 +245,15 @@ type alertRuleState struct {
 	ServiceNames []string `pulumi:"serviceNames"`
 	// `warning` or `critical`. Derived from `thresholds` when those are set.
 	Severity *string `pulumi:"severity"`
-	// What the rule measures: `errorRate`, `p95Latency`, `p99Latency`, `apdex`, `throughput`, `builderQuery`, `rawQuery` or `uptime`.
+	// What the rule measures: `error_rate`, `p95_latency`, `p99_latency`, `apdex`, `throughput`, `builder_query`, `raw_query` or `uptime`.
 	SignalType *string `pulumi:"signalType"`
 	// Up to 20 lowercase tags.
 	Tags []string `pulumi:"tags"`
 	// Breach threshold. Error rates are 0 to 1 ratios.
 	Threshold *float64 `pulumi:"threshold"`
-	// Upper bound for `between` and `notBetween`.
+	// Upper bound for `between` and `not_between`.
 	ThresholdUpper *float64 `pulumi:"thresholdUpper"`
-	// Tiered thresholds, one per severity, as an alternative to `severity` + `threshold`: a list of `{ severity, value, upper, recovery_value, destinationIds }`. Read back from the API when unset. Write it with `jsonencode(...)`.
+	// Tiered thresholds, one per severity, as an alternative to `severity` + `threshold`: a list of `{ severity, value, upper, recovery_value, destination_ids, escalation_chain_id }`. Set `escalation_chain_id = null` to detach a chain; leaving it out keeps the current one. Read back from the API when unset. Write it with `jsonencode(...)`.
 	Thresholds *string `pulumi:"thresholds"`
 	// Evaluation window, up to 1440.
 	WindowMinutes *int `pulumi:"windowMinutes"`
@@ -266,7 +266,7 @@ type AlertRuleState struct {
 	ApdexThresholdMs pulumi.Float64PtrInput
 	// Fire on `consecutiveBreachesRequired` breaches out of this many evaluations instead of in a row (up to 30).
 	BreachesOutOf pulumi.IntPtrInput
-	// `gt`, `gte`, `lt`, `lte`, `eq`, `neq`, `between` or `notBetween`.
+	// `gt`, `gte`, `lt`, `lte`, `eq`, `neq`, `between` or `not_between`.
 	Comparator pulumi.StringPtrInput
 	// Breaching evaluations in a row before the rule fires.
 	ConsecutiveBreachesRequired pulumi.IntPtrInput
@@ -292,11 +292,11 @@ type AlertRuleState struct {
 	Notes pulumi.StringPtrInput
 	// Custom notification `title` and `body`, with optional per-channel `overrides`. Write it with `jsonencode(...)`.
 	NotificationTemplate pulumi.StringPtrInput
-	// `builderQuery`: the query builder draft, as the dashboard's query builder saves it. Write it with `jsonencode(...)`.
+	// `builder_query`: the query builder draft, as the dashboard's query builder saves it. Write it with `jsonencode(...)`.
 	QueryBuilderDraft pulumi.StringPtrInput
-	// `rawQuery`: how rows reduce to one value: `identity`, `sum`, `avg`, `min` or `max`.
+	// `raw_query`: how rows reduce to one value: `identity`, `sum`, `avg`, `min` or `max`.
 	RawQueryReducer pulumi.StringPtrInput
-	// `rawQuery`: the SQL to evaluate.
+	// `raw_query`: the SQL to evaluate.
 	RawQuerySql pulumi.StringPtrInput
 	// Re-send notifications for an open incident this often.
 	RenotifyIntervalMinutes pulumi.IntPtrInput
@@ -304,15 +304,15 @@ type AlertRuleState struct {
 	ServiceNames pulumi.StringArrayInput
 	// `warning` or `critical`. Derived from `thresholds` when those are set.
 	Severity pulumi.StringPtrInput
-	// What the rule measures: `errorRate`, `p95Latency`, `p99Latency`, `apdex`, `throughput`, `builderQuery`, `rawQuery` or `uptime`.
+	// What the rule measures: `error_rate`, `p95_latency`, `p99_latency`, `apdex`, `throughput`, `builder_query`, `raw_query` or `uptime`.
 	SignalType pulumi.StringPtrInput
 	// Up to 20 lowercase tags.
 	Tags pulumi.StringArrayInput
 	// Breach threshold. Error rates are 0 to 1 ratios.
 	Threshold pulumi.Float64PtrInput
-	// Upper bound for `between` and `notBetween`.
+	// Upper bound for `between` and `not_between`.
 	ThresholdUpper pulumi.Float64PtrInput
-	// Tiered thresholds, one per severity, as an alternative to `severity` + `threshold`: a list of `{ severity, value, upper, recovery_value, destinationIds }`. Read back from the API when unset. Write it with `jsonencode(...)`.
+	// Tiered thresholds, one per severity, as an alternative to `severity` + `threshold`: a list of `{ severity, value, upper, recovery_value, destination_ids, escalation_chain_id }`. Set `escalation_chain_id = null` to detach a chain; leaving it out keeps the current one. Read back from the API when unset. Write it with `jsonencode(...)`.
 	Thresholds pulumi.StringPtrInput
 	// Evaluation window, up to 1440.
 	WindowMinutes pulumi.IntPtrInput
@@ -329,7 +329,7 @@ type alertRuleArgs struct {
 	ApdexThresholdMs *float64 `pulumi:"apdexThresholdMs"`
 	// Fire on `consecutiveBreachesRequired` breaches out of this many evaluations instead of in a row (up to 30).
 	BreachesOutOf *int `pulumi:"breachesOutOf"`
-	// `gt`, `gte`, `lt`, `lte`, `eq`, `neq`, `between` or `notBetween`.
+	// `gt`, `gte`, `lt`, `lte`, `eq`, `neq`, `between` or `not_between`.
 	Comparator string `pulumi:"comparator"`
 	// Breaching evaluations in a row before the rule fires.
 	ConsecutiveBreachesRequired *int `pulumi:"consecutiveBreachesRequired"`
@@ -355,11 +355,11 @@ type alertRuleArgs struct {
 	Notes *string `pulumi:"notes"`
 	// Custom notification `title` and `body`, with optional per-channel `overrides`. Write it with `jsonencode(...)`.
 	NotificationTemplate *string `pulumi:"notificationTemplate"`
-	// `builderQuery`: the query builder draft, as the dashboard's query builder saves it. Write it with `jsonencode(...)`.
+	// `builder_query`: the query builder draft, as the dashboard's query builder saves it. Write it with `jsonencode(...)`.
 	QueryBuilderDraft *string `pulumi:"queryBuilderDraft"`
-	// `rawQuery`: how rows reduce to one value: `identity`, `sum`, `avg`, `min` or `max`.
+	// `raw_query`: how rows reduce to one value: `identity`, `sum`, `avg`, `min` or `max`.
 	RawQueryReducer *string `pulumi:"rawQueryReducer"`
-	// `rawQuery`: the SQL to evaluate.
+	// `raw_query`: the SQL to evaluate.
 	RawQuerySql *string `pulumi:"rawQuerySql"`
 	// Re-send notifications for an open incident this often.
 	RenotifyIntervalMinutes *int `pulumi:"renotifyIntervalMinutes"`
@@ -367,15 +367,15 @@ type alertRuleArgs struct {
 	ServiceNames []string `pulumi:"serviceNames"`
 	// `warning` or `critical`. Derived from `thresholds` when those are set.
 	Severity *string `pulumi:"severity"`
-	// What the rule measures: `errorRate`, `p95Latency`, `p99Latency`, `apdex`, `throughput`, `builderQuery`, `rawQuery` or `uptime`.
+	// What the rule measures: `error_rate`, `p95_latency`, `p99_latency`, `apdex`, `throughput`, `builder_query`, `raw_query` or `uptime`.
 	SignalType string `pulumi:"signalType"`
 	// Up to 20 lowercase tags.
 	Tags []string `pulumi:"tags"`
 	// Breach threshold. Error rates are 0 to 1 ratios.
 	Threshold *float64 `pulumi:"threshold"`
-	// Upper bound for `between` and `notBetween`.
+	// Upper bound for `between` and `not_between`.
 	ThresholdUpper *float64 `pulumi:"thresholdUpper"`
-	// Tiered thresholds, one per severity, as an alternative to `severity` + `threshold`: a list of `{ severity, value, upper, recovery_value, destinationIds }`. Read back from the API when unset. Write it with `jsonencode(...)`.
+	// Tiered thresholds, one per severity, as an alternative to `severity` + `threshold`: a list of `{ severity, value, upper, recovery_value, destination_ids, escalation_chain_id }`. Set `escalation_chain_id = null` to detach a chain; leaving it out keeps the current one. Read back from the API when unset. Write it with `jsonencode(...)`.
 	Thresholds *string `pulumi:"thresholds"`
 	// Evaluation window, up to 1440.
 	WindowMinutes int `pulumi:"windowMinutes"`
@@ -389,7 +389,7 @@ type AlertRuleArgs struct {
 	ApdexThresholdMs pulumi.Float64PtrInput
 	// Fire on `consecutiveBreachesRequired` breaches out of this many evaluations instead of in a row (up to 30).
 	BreachesOutOf pulumi.IntPtrInput
-	// `gt`, `gte`, `lt`, `lte`, `eq`, `neq`, `between` or `notBetween`.
+	// `gt`, `gte`, `lt`, `lte`, `eq`, `neq`, `between` or `not_between`.
 	Comparator pulumi.StringInput
 	// Breaching evaluations in a row before the rule fires.
 	ConsecutiveBreachesRequired pulumi.IntPtrInput
@@ -415,11 +415,11 @@ type AlertRuleArgs struct {
 	Notes pulumi.StringPtrInput
 	// Custom notification `title` and `body`, with optional per-channel `overrides`. Write it with `jsonencode(...)`.
 	NotificationTemplate pulumi.StringPtrInput
-	// `builderQuery`: the query builder draft, as the dashboard's query builder saves it. Write it with `jsonencode(...)`.
+	// `builder_query`: the query builder draft, as the dashboard's query builder saves it. Write it with `jsonencode(...)`.
 	QueryBuilderDraft pulumi.StringPtrInput
-	// `rawQuery`: how rows reduce to one value: `identity`, `sum`, `avg`, `min` or `max`.
+	// `raw_query`: how rows reduce to one value: `identity`, `sum`, `avg`, `min` or `max`.
 	RawQueryReducer pulumi.StringPtrInput
-	// `rawQuery`: the SQL to evaluate.
+	// `raw_query`: the SQL to evaluate.
 	RawQuerySql pulumi.StringPtrInput
 	// Re-send notifications for an open incident this often.
 	RenotifyIntervalMinutes pulumi.IntPtrInput
@@ -427,15 +427,15 @@ type AlertRuleArgs struct {
 	ServiceNames pulumi.StringArrayInput
 	// `warning` or `critical`. Derived from `thresholds` when those are set.
 	Severity pulumi.StringPtrInput
-	// What the rule measures: `errorRate`, `p95Latency`, `p99Latency`, `apdex`, `throughput`, `builderQuery`, `rawQuery` or `uptime`.
+	// What the rule measures: `error_rate`, `p95_latency`, `p99_latency`, `apdex`, `throughput`, `builder_query`, `raw_query` or `uptime`.
 	SignalType pulumi.StringInput
 	// Up to 20 lowercase tags.
 	Tags pulumi.StringArrayInput
 	// Breach threshold. Error rates are 0 to 1 ratios.
 	Threshold pulumi.Float64PtrInput
-	// Upper bound for `between` and `notBetween`.
+	// Upper bound for `between` and `not_between`.
 	ThresholdUpper pulumi.Float64PtrInput
-	// Tiered thresholds, one per severity, as an alternative to `severity` + `threshold`: a list of `{ severity, value, upper, recovery_value, destinationIds }`. Read back from the API when unset. Write it with `jsonencode(...)`.
+	// Tiered thresholds, one per severity, as an alternative to `severity` + `threshold`: a list of `{ severity, value, upper, recovery_value, destination_ids, escalation_chain_id }`. Set `escalation_chain_id = null` to detach a chain; leaving it out keeps the current one. Read back from the API when unset. Write it with `jsonencode(...)`.
 	Thresholds pulumi.StringPtrInput
 	// Evaluation window, up to 1440.
 	WindowMinutes pulumi.IntInput
@@ -543,7 +543,7 @@ func (o AlertRuleOutput) BreachesOutOf() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *AlertRule) pulumi.IntPtrOutput { return v.BreachesOutOf }).(pulumi.IntPtrOutput)
 }
 
-// `gt`, `gte`, `lt`, `lte`, `eq`, `neq`, `between` or `notBetween`.
+// `gt`, `gte`, `lt`, `lte`, `eq`, `neq`, `between` or `not_between`.
 func (o AlertRuleOutput) Comparator() pulumi.StringOutput {
 	return o.ApplyT(func(v *AlertRule) pulumi.StringOutput { return v.Comparator }).(pulumi.StringOutput)
 }
@@ -608,17 +608,17 @@ func (o AlertRuleOutput) NotificationTemplate() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AlertRule) pulumi.StringPtrOutput { return v.NotificationTemplate }).(pulumi.StringPtrOutput)
 }
 
-// `builderQuery`: the query builder draft, as the dashboard's query builder saves it. Write it with `jsonencode(...)`.
+// `builder_query`: the query builder draft, as the dashboard's query builder saves it. Write it with `jsonencode(...)`.
 func (o AlertRuleOutput) QueryBuilderDraft() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AlertRule) pulumi.StringPtrOutput { return v.QueryBuilderDraft }).(pulumi.StringPtrOutput)
 }
 
-// `rawQuery`: how rows reduce to one value: `identity`, `sum`, `avg`, `min` or `max`.
+// `raw_query`: how rows reduce to one value: `identity`, `sum`, `avg`, `min` or `max`.
 func (o AlertRuleOutput) RawQueryReducer() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AlertRule) pulumi.StringPtrOutput { return v.RawQueryReducer }).(pulumi.StringPtrOutput)
 }
 
-// `rawQuery`: the SQL to evaluate.
+// `raw_query`: the SQL to evaluate.
 func (o AlertRuleOutput) RawQuerySql() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AlertRule) pulumi.StringPtrOutput { return v.RawQuerySql }).(pulumi.StringPtrOutput)
 }
@@ -638,7 +638,7 @@ func (o AlertRuleOutput) Severity() pulumi.StringOutput {
 	return o.ApplyT(func(v *AlertRule) pulumi.StringOutput { return v.Severity }).(pulumi.StringOutput)
 }
 
-// What the rule measures: `errorRate`, `p95Latency`, `p99Latency`, `apdex`, `throughput`, `builderQuery`, `rawQuery` or `uptime`.
+// What the rule measures: `error_rate`, `p95_latency`, `p99_latency`, `apdex`, `throughput`, `builder_query`, `raw_query` or `uptime`.
 func (o AlertRuleOutput) SignalType() pulumi.StringOutput {
 	return o.ApplyT(func(v *AlertRule) pulumi.StringOutput { return v.SignalType }).(pulumi.StringOutput)
 }
@@ -653,12 +653,12 @@ func (o AlertRuleOutput) Threshold() pulumi.Float64Output {
 	return o.ApplyT(func(v *AlertRule) pulumi.Float64Output { return v.Threshold }).(pulumi.Float64Output)
 }
 
-// Upper bound for `between` and `notBetween`.
+// Upper bound for `between` and `not_between`.
 func (o AlertRuleOutput) ThresholdUpper() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v *AlertRule) pulumi.Float64PtrOutput { return v.ThresholdUpper }).(pulumi.Float64PtrOutput)
 }
 
-// Tiered thresholds, one per severity, as an alternative to `severity` + `threshold`: a list of `{ severity, value, upper, recovery_value, destinationIds }`. Read back from the API when unset. Write it with `jsonencode(...)`.
+// Tiered thresholds, one per severity, as an alternative to `severity` + `threshold`: a list of `{ severity, value, upper, recovery_value, destination_ids, escalation_chain_id }`. Set `escalation_chain_id = null` to detach a chain; leaving it out keeps the current one. Read back from the API when unset. Write it with `jsonencode(...)`.
 func (o AlertRuleOutput) Thresholds() pulumi.StringOutput {
 	return o.ApplyT(func(v *AlertRule) pulumi.StringOutput { return v.Thresholds }).(pulumi.StringOutput)
 }

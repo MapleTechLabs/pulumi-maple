@@ -76,7 +76,7 @@ type ApiKey struct {
 	Kind pulumi.StringOutput `pulumi:"kind"`
 	// Key name. Changing it replaces the key.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// Any value; changing it rolls the key: Maple revokes it and issues a replacement with the same name, description, kind and scopes, a new ID and a new secret. For example the `id` of a `timeRotating` resource.
+	// Any value; changing it rolls the key: Maple revokes it and issues a replacement with the same name, description, kind and scopes, a new ID and a new secret. For example the `id` of a `time_rotating` resource.
 	Rotate pulumi.StringPtrOutput `pulumi:"rotate"`
 	// Scopes like `dashboards:read` or `alerts:write`. Unset means full access. Changing them replaces the key.
 	Scopes pulumi.StringArrayOutput `pulumi:"scopes"`
@@ -133,7 +133,7 @@ type apiKeyState struct {
 	Kind *string `pulumi:"kind"`
 	// Key name. Changing it replaces the key.
 	Name *string `pulumi:"name"`
-	// Any value; changing it rolls the key: Maple revokes it and issues a replacement with the same name, description, kind and scopes, a new ID and a new secret. For example the `id` of a `timeRotating` resource.
+	// Any value; changing it rolls the key: Maple revokes it and issues a replacement with the same name, description, kind and scopes, a new ID and a new secret. For example the `id` of a `time_rotating` resource.
 	Rotate *string `pulumi:"rotate"`
 	// Scopes like `dashboards:read` or `alerts:write`. Unset means full access. Changing them replaces the key.
 	Scopes []string `pulumi:"scopes"`
@@ -154,7 +154,7 @@ type ApiKeyState struct {
 	Kind pulumi.StringPtrInput
 	// Key name. Changing it replaces the key.
 	Name pulumi.StringPtrInput
-	// Any value; changing it rolls the key: Maple revokes it and issues a replacement with the same name, description, kind and scopes, a new ID and a new secret. For example the `id` of a `timeRotating` resource.
+	// Any value; changing it rolls the key: Maple revokes it and issues a replacement with the same name, description, kind and scopes, a new ID and a new secret. For example the `id` of a `time_rotating` resource.
 	Rotate pulumi.StringPtrInput
 	// Scopes like `dashboards:read` or `alerts:write`. Unset means full access. Changing them replaces the key.
 	Scopes pulumi.StringArrayInput
@@ -175,7 +175,7 @@ type apiKeyArgs struct {
 	Kind *string `pulumi:"kind"`
 	// Key name. Changing it replaces the key.
 	Name string `pulumi:"name"`
-	// Any value; changing it rolls the key: Maple revokes it and issues a replacement with the same name, description, kind and scopes, a new ID and a new secret. For example the `id` of a `timeRotating` resource.
+	// Any value; changing it rolls the key: Maple revokes it and issues a replacement with the same name, description, kind and scopes, a new ID and a new secret. For example the `id` of a `time_rotating` resource.
 	Rotate *string `pulumi:"rotate"`
 	// Scopes like `dashboards:read` or `alerts:write`. Unset means full access. Changing them replaces the key.
 	Scopes []string `pulumi:"scopes"`
@@ -191,7 +191,7 @@ type ApiKeyArgs struct {
 	Kind pulumi.StringPtrInput
 	// Key name. Changing it replaces the key.
 	Name pulumi.StringInput
-	// Any value; changing it rolls the key: Maple revokes it and issues a replacement with the same name, description, kind and scopes, a new ID and a new secret. For example the `id` of a `timeRotating` resource.
+	// Any value; changing it rolls the key: Maple revokes it and issues a replacement with the same name, description, kind and scopes, a new ID and a new secret. For example the `id` of a `time_rotating` resource.
 	Rotate pulumi.StringPtrInput
 	// Scopes like `dashboards:read` or `alerts:write`. Unset means full access. Changing them replaces the key.
 	Scopes pulumi.StringArrayInput
@@ -314,7 +314,7 @@ func (o ApiKeyOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *ApiKey) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// Any value; changing it rolls the key: Maple revokes it and issues a replacement with the same name, description, kind and scopes, a new ID and a new secret. For example the `id` of a `timeRotating` resource.
+// Any value; changing it rolls the key: Maple revokes it and issues a replacement with the same name, description, kind and scopes, a new ID and a new secret. For example the `id` of a `time_rotating` resource.
 func (o ApiKeyOutput) Rotate() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ApiKey) pulumi.StringPtrOutput { return v.Rotate }).(pulumi.StringPtrOutput)
 }

@@ -99,3 +99,19 @@ func camelCase(attr string) string {
 	}
 	return strings.Join(parts, "")
 }
+
+// JSON keys and enum values stay in snake_case in the docs: Maple ignores or rejects others.
+func TestDescriptionsKeepWireNames(t *testing.T) {
+	raw, err := os.ReadFile("cmd/pulumi-resource-maple/schema.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, renamed := range []string{"escalationChainId", "warningDestinationIds", "waitMinutes", "keepPercent", "errorRate"} {
+		if strings.Contains(string(raw), renamed) {
+			t.Errorf("schema.json documents %q, which Maple does not know", renamed)
+		}
+	}
+	if !strings.Contains(string(raw), "`consecutiveBreachesRequired`") {
+		t.Error("schema.json no longer documents properties by their Pulumi name")
+	}
+}

@@ -40,6 +40,9 @@
                     }
                 }
             },
+            "maple_attribute_mapping": {
+                "current": "maple:index/attributeMapping:AttributeMapping"
+            },
             "maple_dashboard": {
                 "current": "maple:index/dashboard:Dashboard",
                 "fields": {
@@ -48,6 +51,23 @@
                     }
                 }
             },
+            "maple_escalation_chain": {
+                "current": "maple:index/escalationChain:EscalationChain"
+            },
+            "maple_ingest_rule": {
+                "current": "maple:index/ingestRule:IngestRule",
+                "fields": {
+                    "signals": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "maple_maintenance_window": {
+                "current": "maple:index/maintenanceWindow:MaintenanceWindow"
+            },
+            "maple_oncall_schedule": {
+                "current": "maple:index/oncallSchedule:OncallSchedule"
+            },
             "maple_scrape_target": {
                 "current": "maple:index/scrapeTarget:ScrapeTarget",
                 "fields": {
@@ -55,6 +75,22 @@
                         "maxItemsOne": false
                     },
                     "include_branches": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "maple_slo": {
+                "current": "maple:index/slo:Slo",
+                "fields": {
+                    "environments": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "maple_source": {
+                "current": "maple:index/source:Source",
+                "fields": {
+                    "allowed_signals": {
                         "maxItemsOne": false
                     }
                 }
@@ -91,8 +127,15 @@
             "maple_alert_destination": {},
             "maple_alert_rule": {},
             "maple_api_key": {},
+            "maple_attribute_mapping": {},
             "maple_dashboard": {},
+            "maple_escalation_chain": {},
+            "maple_ingest_rule": {},
+            "maple_maintenance_window": {},
+            "maple_oncall_schedule": {},
             "maple_scrape_target": {},
+            "maple_slo": {},
+            "maple_source": {},
             "maple_status_page": {},
             "maple_uptime_monitor": {}
         }

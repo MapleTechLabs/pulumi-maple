@@ -1,2 +1,2 @@
-// Manage Maple dashboards, alert rules, alert destinations, uptime monitors, scrape targets and API keys.
+// Manage Maple dashboards, alerting, on-call, SLOs, uptime monitors, status pages, ingest and API keys.
 package maple

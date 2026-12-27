@@ -20,15 +20,40 @@ export type ApiKey = import("./apiKey").ApiKey;
 export const ApiKey: typeof import("./apiKey").ApiKey = null as any;
 utilities.lazyLoad(exports, ["ApiKey"], () => require("./apiKey"));
 
+export { AttributeMappingArgs, AttributeMappingState } from "./attributeMapping";
+export type AttributeMapping = import("./attributeMapping").AttributeMapping;
+export const AttributeMapping: typeof import("./attributeMapping").AttributeMapping = null as any;
+utilities.lazyLoad(exports, ["AttributeMapping"], () => require("./attributeMapping"));
+
 export { DashboardArgs, DashboardState } from "./dashboard";
 export type Dashboard = import("./dashboard").Dashboard;
 export const Dashboard: typeof import("./dashboard").Dashboard = null as any;
 utilities.lazyLoad(exports, ["Dashboard"], () => require("./dashboard"));
 
+export { EscalationChainArgs, EscalationChainState } from "./escalationChain";
+export type EscalationChain = import("./escalationChain").EscalationChain;
+export const EscalationChain: typeof import("./escalationChain").EscalationChain = null as any;
+utilities.lazyLoad(exports, ["EscalationChain"], () => require("./escalationChain"));
+
 export { GetIngestKeysResult } from "./getIngestKeys";
 export const getIngestKeys: typeof import("./getIngestKeys").getIngestKeys = null as any;
 export const getIngestKeysOutput: typeof import("./getIngestKeys").getIngestKeysOutput = null as any;
 utilities.lazyLoad(exports, ["getIngestKeys","getIngestKeysOutput"], () => require("./getIngestKeys"));
+
+export { IngestRuleArgs, IngestRuleState } from "./ingestRule";
+export type IngestRule = import("./ingestRule").IngestRule;
+export const IngestRule: typeof import("./ingestRule").IngestRule = null as any;
+utilities.lazyLoad(exports, ["IngestRule"], () => require("./ingestRule"));
+
+export { MaintenanceWindowArgs, MaintenanceWindowState } from "./maintenanceWindow";
+export type MaintenanceWindow = import("./maintenanceWindow").MaintenanceWindow;
+export const MaintenanceWindow: typeof import("./maintenanceWindow").MaintenanceWindow = null as any;
+utilities.lazyLoad(exports, ["MaintenanceWindow"], () => require("./maintenanceWindow"));
+
+export { OncallScheduleArgs, OncallScheduleState } from "./oncallSchedule";
+export type OncallSchedule = import("./oncallSchedule").OncallSchedule;
+export const OncallSchedule: typeof import("./oncallSchedule").OncallSchedule = null as any;
+utilities.lazyLoad(exports, ["OncallSchedule"], () => require("./oncallSchedule"));
 
 export * from "./provider";
 import { Provider } from "./provider";
@@ -37,6 +62,16 @@ export { ScrapeTargetArgs, ScrapeTargetState } from "./scrapeTarget";
 export type ScrapeTarget = import("./scrapeTarget").ScrapeTarget;
 export const ScrapeTarget: typeof import("./scrapeTarget").ScrapeTarget = null as any;
 utilities.lazyLoad(exports, ["ScrapeTarget"], () => require("./scrapeTarget"));
+
+export { SloArgs, SloState } from "./slo";
+export type Slo = import("./slo").Slo;
+export const Slo: typeof import("./slo").Slo = null as any;
+utilities.lazyLoad(exports, ["Slo"], () => require("./slo"));
+
+export { SourceArgs, SourceState } from "./source";
+export type Source = import("./source").Source;
+export const Source: typeof import("./source").Source = null as any;
+utilities.lazyLoad(exports, ["Source"], () => require("./source"));
 
 export { StatusPageArgs, StatusPageState } from "./statusPage";
 export type StatusPage = import("./statusPage").StatusPage;
@@ -68,10 +103,24 @@ const _module = {
                 return new AlertRule(name, <any>undefined, { urn })
             case "maple:index/apiKey:ApiKey":
                 return new ApiKey(name, <any>undefined, { urn })
+            case "maple:index/attributeMapping:AttributeMapping":
+                return new AttributeMapping(name, <any>undefined, { urn })
             case "maple:index/dashboard:Dashboard":
                 return new Dashboard(name, <any>undefined, { urn })
+            case "maple:index/escalationChain:EscalationChain":
+                return new EscalationChain(name, <any>undefined, { urn })
+            case "maple:index/ingestRule:IngestRule":
+                return new IngestRule(name, <any>undefined, { urn })
+            case "maple:index/maintenanceWindow:MaintenanceWindow":
+                return new MaintenanceWindow(name, <any>undefined, { urn })
+            case "maple:index/oncallSchedule:OncallSchedule":
+                return new OncallSchedule(name, <any>undefined, { urn })
             case "maple:index/scrapeTarget:ScrapeTarget":
                 return new ScrapeTarget(name, <any>undefined, { urn })
+            case "maple:index/slo:Slo":
+                return new Slo(name, <any>undefined, { urn })
+            case "maple:index/source:Source":
+                return new Source(name, <any>undefined, { urn })
             case "maple:index/statusPage:StatusPage":
                 return new StatusPage(name, <any>undefined, { urn })
             case "maple:index/uptimeMonitor:UptimeMonitor":
@@ -84,8 +133,15 @@ const _module = {
 pulumi.runtime.registerResourceModule("maple", "index/alertDestination", _module)
 pulumi.runtime.registerResourceModule("maple", "index/alertRule", _module)
 pulumi.runtime.registerResourceModule("maple", "index/apiKey", _module)
+pulumi.runtime.registerResourceModule("maple", "index/attributeMapping", _module)
 pulumi.runtime.registerResourceModule("maple", "index/dashboard", _module)
+pulumi.runtime.registerResourceModule("maple", "index/escalationChain", _module)
+pulumi.runtime.registerResourceModule("maple", "index/ingestRule", _module)
+pulumi.runtime.registerResourceModule("maple", "index/maintenanceWindow", _module)
+pulumi.runtime.registerResourceModule("maple", "index/oncallSchedule", _module)
 pulumi.runtime.registerResourceModule("maple", "index/scrapeTarget", _module)
+pulumi.runtime.registerResourceModule("maple", "index/slo", _module)
+pulumi.runtime.registerResourceModule("maple", "index/source", _module)
 pulumi.runtime.registerResourceModule("maple", "index/statusPage", _module)
 pulumi.runtime.registerResourceModule("maple", "index/uptimeMonitor", _module)
 pulumi.runtime.registerResourcePackage("maple", {

@@ -3,9 +3,10 @@ module github.com/MapleTechLabs/pulumi-maple/provider
 go 1.26.10
 
 require (
-	github.com/MapleTechLabs/terraform-provider-maple v0.2.0
+	github.com/MapleTechLabs/terraform-provider-maple v0.2.1-0.20261227110058-4fb82631a896
 	github.com/pulumi/providertest v0.7.0
 	github.com/pulumi/pulumi-terraform-bridge/v3 v3.142.0
+	github.com/pulumi/pulumi/pkg/v3 v3.272.0
 	github.com/pulumi/pulumi/sdk/v3 v3.272.0
 )
 
@@ -174,7 +175,6 @@ require (
 	github.com/pulumi/pulumi-hcl v0.18.8 // indirect
 	github.com/pulumi/pulumi-java v1.37.8 // indirect
 	github.com/pulumi/pulumi-yaml v1.38.14 // indirect
-	github.com/pulumi/pulumi/pkg/v3 v3.272.0 // indirect
 	github.com/rivo/uniseg v0.4.7 // indirect
 	github.com/rogpeppe/go-internal v1.14.1 // indirect
 	github.com/russross/blackfriday/v2 v2.1.0 // indirect

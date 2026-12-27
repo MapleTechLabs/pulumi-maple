@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// An HTTP, TCP, DNS or heartbeat uptime monitor.
+// An HTTP, TCP, DNS, multistep or heartbeat uptime monitor.
 //
 // ## Example Usage
 //
@@ -106,7 +106,7 @@ type UptimeMonitor struct {
 
 	// The alert rule that delivers this monitor's notifications.
 	AlertRuleId pulumi.StringOutput `pulumi:"alertRuleId"`
-	// The check, with `type` `http`, `tcp`, `dns` or `heartbeat`. Write it with `jsonencode(...)`. Changing `type` replaces the monitor.
+	// The check, with `type` `http`, `tcp`, `dns`, `multistep` or `heartbeat`. Write it with `jsonencode(...)`. Changing `type` replaces the monitor.
 	Config pulumi.StringOutput `pulumi:"config"`
 	// `dest_…` IDs notified when the monitor goes down or recovers.
 	DestinationIds pulumi.StringArrayOutput `pulumi:"destinationIds"`
@@ -164,7 +164,7 @@ func GetUptimeMonitor(ctx *pulumi.Context,
 type uptimeMonitorState struct {
 	// The alert rule that delivers this monitor's notifications.
 	AlertRuleId *string `pulumi:"alertRuleId"`
-	// The check, with `type` `http`, `tcp`, `dns` or `heartbeat`. Write it with `jsonencode(...)`. Changing `type` replaces the monitor.
+	// The check, with `type` `http`, `tcp`, `dns`, `multistep` or `heartbeat`. Write it with `jsonencode(...)`. Changing `type` replaces the monitor.
 	Config *string `pulumi:"config"`
 	// `dest_…` IDs notified when the monitor goes down or recovers.
 	DestinationIds []string `pulumi:"destinationIds"`
@@ -187,7 +187,7 @@ type uptimeMonitorState struct {
 type UptimeMonitorState struct {
 	// The alert rule that delivers this monitor's notifications.
 	AlertRuleId pulumi.StringPtrInput
-	// The check, with `type` `http`, `tcp`, `dns` or `heartbeat`. Write it with `jsonencode(...)`. Changing `type` replaces the monitor.
+	// The check, with `type` `http`, `tcp`, `dns`, `multistep` or `heartbeat`. Write it with `jsonencode(...)`. Changing `type` replaces the monitor.
 	Config pulumi.StringPtrInput
 	// `dest_…` IDs notified when the monitor goes down or recovers.
 	DestinationIds pulumi.StringArrayInput
@@ -212,7 +212,7 @@ func (UptimeMonitorState) ElementType() reflect.Type {
 }
 
 type uptimeMonitorArgs struct {
-	// The check, with `type` `http`, `tcp`, `dns` or `heartbeat`. Write it with `jsonencode(...)`. Changing `type` replaces the monitor.
+	// The check, with `type` `http`, `tcp`, `dns`, `multistep` or `heartbeat`. Write it with `jsonencode(...)`. Changing `type` replaces the monitor.
 	Config string `pulumi:"config"`
 	// `dest_…` IDs notified when the monitor goes down or recovers.
 	DestinationIds []string `pulumi:"destinationIds"`
@@ -230,7 +230,7 @@ type uptimeMonitorArgs struct {
 
 // The set of arguments for constructing a UptimeMonitor resource.
 type UptimeMonitorArgs struct {
-	// The check, with `type` `http`, `tcp`, `dns` or `heartbeat`. Write it with `jsonencode(...)`. Changing `type` replaces the monitor.
+	// The check, with `type` `http`, `tcp`, `dns`, `multistep` or `heartbeat`. Write it with `jsonencode(...)`. Changing `type` replaces the monitor.
 	Config pulumi.StringInput
 	// `dest_…` IDs notified when the monitor goes down or recovers.
 	DestinationIds pulumi.StringArrayInput
@@ -338,7 +338,7 @@ func (o UptimeMonitorOutput) AlertRuleId() pulumi.StringOutput {
 	return o.ApplyT(func(v *UptimeMonitor) pulumi.StringOutput { return v.AlertRuleId }).(pulumi.StringOutput)
 }
 
-// The check, with `type` `http`, `tcp`, `dns` or `heartbeat`. Write it with `jsonencode(...)`. Changing `type` replaces the monitor.
+// The check, with `type` `http`, `tcp`, `dns`, `multistep` or `heartbeat`. Write it with `jsonencode(...)`. Changing `type` replaces the monitor.
 func (o UptimeMonitorOutput) Config() pulumi.StringOutput {
 	return o.ApplyT(func(v *UptimeMonitor) pulumi.StringOutput { return v.Config }).(pulumi.StringOutput)
 }

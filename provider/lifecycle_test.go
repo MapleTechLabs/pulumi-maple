@@ -2,6 +2,7 @@ package maple
 
 import (
 	"context"
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
@@ -243,6 +244,71 @@ func TestDashboardImport(t *testing.T) {
 	up := pt.Up(t)
 	if (*up.Summary.ResourceChanges)["import"] != 1 {
 		t.Errorf("changes = %v, want 1 import", up.Summary.ResourceChanges)
+	}
+	assertpreview.HasNoChanges(t, pt.Preview(t))
+}
+
+func TestSloAndEscalationChain(t *testing.T) {
+	api := fakeapi.New(t)
+	pt := newProgram(t, api, `
+config:
+  target:
+    type: integer
+resources:
+  webhook:
+    type: maple:AlertDestination
+    properties:
+      type: webhook
+      name: Pager
+      url: https://example.com/hook
+  chain:
+    type: maple:EscalationChain
+    properties:
+      name: Checkout
+      steps:
+        fn::toJSON:
+          - targets: [{ type: destination, destination_id: "${webhook.id}" }]
+            wait_minutes: 10
+  slo:
+    type: maple:Slo
+    properties:
+      name: Checkout availability
+      serviceName: checkout
+      environments: [production]
+      sli:
+        fn::toJSON: { type: availability }
+      targetPercent: ${target}
+      alerting:
+        fn::toJSON: { critical_destination_ids: ["${webhook.id}"] }
+`)
+	pt.SetConfig(t, "target", "99")
+	pt.Up(t)
+	assertpreview.HasNoChanges(t, pt.Preview(t))
+
+	pt.SetConfig(t, "target", "98")
+	assertup.HasNoReplacements(t, pt.Up(t))
+	if got := api.LastBody("PATCH", "/v2/slos/")["target_percent"]; fmt.Sprint(got) != "98" {
+		t.Errorf("PATCH target_percent = %v", got)
+	}
+	pt.Destroy(t)
+}
+
+func TestSourceSecretOutput(t *testing.T) {
+	api := fakeapi.New(t)
+	pt := newProgram(t, api, `
+resources:
+  staging:
+    type: maple:Source
+    properties:
+      name: Checkout staging
+      platform: nodejs
+      allowedSignals: [traces, logs]
+outputs:
+  secret: ${staging.secret}
+`)
+	up := pt.Up(t)
+	if out := up.Outputs["secret"]; !out.Secret || out.Value == "" {
+		t.Error("source secret output is not a Pulumi secret")
 	}
 	assertpreview.HasNoChanges(t, pt.Preview(t))
 }

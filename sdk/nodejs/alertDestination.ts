@@ -68,6 +68,10 @@ export class AlertDestination extends pulumi.CustomResource {
     }
 
     /**
+     * `incident-io`: the ID of the HTTP alert source in incident.io.
+     */
+    declare public readonly alertSourceConfigId: pulumi.Output<string | undefined>;
+    /**
      * `telegram`: the bot token.
      */
     declare public readonly botToken: pulumi.Output<string | undefined>;
@@ -108,7 +112,15 @@ export class AlertDestination extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly summary: pulumi.Output<string>;
     /**
-     * Channel type: `pagerduty`, `webhook`, `discord`, `telegram`, `google-chat`, `email` or `chat`. Changing it replaces the destination.
+     * `linear`: the team that gets an issue per incident. Connect Linear in Maple first.
+     */
+    declare public readonly teamId: pulumi.Output<string | undefined>;
+    /**
+     * `incident-io`: the alert source's token.
+     */
+    declare public readonly token: pulumi.Output<string | undefined>;
+    /**
+     * Channel type: `pagerduty`, `webhook`, `discord`, `telegram`, `google-chat`, `microsoft-teams`, `incident-io`, `linear`, `email` or `chat`. Changing it replaces the destination.
      */
     declare public readonly type: pulumi.Output<string>;
     /**
@@ -116,7 +128,7 @@ export class AlertDestination extends pulumi.CustomResource {
      */
     declare public readonly url: pulumi.Output<string | undefined>;
     /**
-     * `discord`, `google-chat`: the channel webhook URL.
+     * `discord`, `google-chat`, `microsoft-teams`: the channel webhook URL.
      */
     declare public readonly webhookUrl: pulumi.Output<string | undefined>;
     /**
@@ -137,6 +149,7 @@ export class AlertDestination extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as AlertDestinationState | undefined;
+            resourceInputs["alertSourceConfigId"] = state?.alertSourceConfigId;
             resourceInputs["botToken"] = state?.botToken;
             resourceInputs["channelId"] = state?.channelId;
             resourceInputs["channelLabel"] = state?.channelLabel;
@@ -147,6 +160,8 @@ export class AlertDestination extends pulumi.CustomResource {
             resourceInputs["name"] = state?.name;
             resourceInputs["signingSecret"] = state?.signingSecret;
             resourceInputs["summary"] = state?.summary;
+            resourceInputs["teamId"] = state?.teamId;
+            resourceInputs["token"] = state?.token;
             resourceInputs["type"] = state?.type;
             resourceInputs["url"] = state?.url;
             resourceInputs["webhookUrl"] = state?.webhookUrl;
@@ -159,6 +174,7 @@ export class AlertDestination extends pulumi.CustomResource {
             if (args?.type === undefined && !opts.urn) {
                 throw new Error("Missing required property 'type'");
             }
+            resourceInputs["alertSourceConfigId"] = args?.alertSourceConfigId;
             resourceInputs["botToken"] = args?.botToken ? pulumi.secret(args.botToken) : undefined;
             resourceInputs["channelId"] = args?.channelId;
             resourceInputs["chatId"] = args?.chatId;
@@ -167,6 +183,8 @@ export class AlertDestination extends pulumi.CustomResource {
             resourceInputs["memberUserIds"] = args?.memberUserIds;
             resourceInputs["name"] = args?.name;
             resourceInputs["signingSecret"] = args?.signingSecret ? pulumi.secret(args.signingSecret) : undefined;
+            resourceInputs["teamId"] = args?.teamId;
+            resourceInputs["token"] = args?.token ? pulumi.secret(args.token) : undefined;
             resourceInputs["type"] = args?.type;
             resourceInputs["url"] = args?.url ? pulumi.secret(args.url) : undefined;
             resourceInputs["webhookUrl"] = args?.webhookUrl ? pulumi.secret(args.webhookUrl) : undefined;
@@ -175,7 +193,7 @@ export class AlertDestination extends pulumi.CustomResource {
             resourceInputs["summary"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const secretOpts = { additionalSecretOutputs: ["botToken", "integrationKey", "signingSecret", "url", "webhookUrl"] };
+        const secretOpts = { additionalSecretOutputs: ["botToken", "integrationKey", "signingSecret", "token", "url", "webhookUrl"] };
         opts = pulumi.mergeOptions(opts, secretOpts);
         super(AlertDestination.__pulumiType, name, resourceInputs, opts);
     }
@@ -185,6 +203,10 @@ export class AlertDestination extends pulumi.CustomResource {
  * Input properties used for looking up and filtering AlertDestination resources.
  */
 export interface AlertDestinationState {
+    /**
+     * `incident-io`: the ID of the HTTP alert source in incident.io.
+     */
+    alertSourceConfigId?: pulumi.Input<string | undefined>;
     /**
      * `telegram`: the bot token.
      */
@@ -226,7 +248,15 @@ export interface AlertDestinationState {
      */
     summary?: pulumi.Input<string | undefined>;
     /**
-     * Channel type: `pagerduty`, `webhook`, `discord`, `telegram`, `google-chat`, `email` or `chat`. Changing it replaces the destination.
+     * `linear`: the team that gets an issue per incident. Connect Linear in Maple first.
+     */
+    teamId?: pulumi.Input<string | undefined>;
+    /**
+     * `incident-io`: the alert source's token.
+     */
+    token?: pulumi.Input<string | undefined>;
+    /**
+     * Channel type: `pagerduty`, `webhook`, `discord`, `telegram`, `google-chat`, `microsoft-teams`, `incident-io`, `linear`, `email` or `chat`. Changing it replaces the destination.
      */
     type?: pulumi.Input<string | undefined>;
     /**
@@ -234,7 +264,7 @@ export interface AlertDestinationState {
      */
     url?: pulumi.Input<string | undefined>;
     /**
-     * `discord`, `google-chat`: the channel webhook URL.
+     * `discord`, `google-chat`, `microsoft-teams`: the channel webhook URL.
      */
     webhookUrl?: pulumi.Input<string | undefined>;
     /**
@@ -247,6 +277,10 @@ export interface AlertDestinationState {
  * The set of arguments for constructing a AlertDestination resource.
  */
 export interface AlertDestinationArgs {
+    /**
+     * `incident-io`: the ID of the HTTP alert source in incident.io.
+     */
+    alertSourceConfigId?: pulumi.Input<string | undefined>;
     /**
      * `telegram`: the bot token.
      */
@@ -280,7 +314,15 @@ export interface AlertDestinationArgs {
      */
     signingSecret?: pulumi.Input<string | undefined>;
     /**
-     * Channel type: `pagerduty`, `webhook`, `discord`, `telegram`, `google-chat`, `email` or `chat`. Changing it replaces the destination.
+     * `linear`: the team that gets an issue per incident. Connect Linear in Maple first.
+     */
+    teamId?: pulumi.Input<string | undefined>;
+    /**
+     * `incident-io`: the alert source's token.
+     */
+    token?: pulumi.Input<string | undefined>;
+    /**
+     * Channel type: `pagerduty`, `webhook`, `discord`, `telegram`, `google-chat`, `microsoft-teams`, `incident-io`, `linear`, `email` or `chat`. Changing it replaces the destination.
      */
     type: pulumi.Input<string>;
     /**
@@ -288,7 +330,7 @@ export interface AlertDestinationArgs {
      */
     url?: pulumi.Input<string | undefined>;
     /**
-     * `discord`, `google-chat`: the channel webhook URL.
+     * `discord`, `google-chat`, `microsoft-teams`: the channel webhook URL.
      */
     webhookUrl?: pulumi.Input<string | undefined>;
     /**

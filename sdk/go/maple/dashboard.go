@@ -95,11 +95,11 @@ type Dashboard struct {
 	Name pulumi.StringOutput `pulumi:"name"`
 	// Auto-refresh interval: one of 0, 5, 10, 30, 60, 300 or 900. Unset means no auto-refresh.
 	RefreshIntervalSeconds pulumi.IntPtrOutput `pulumi:"refreshIntervalSeconds"`
-	// List of collapsible widget groups. Widgets join one with `sectionId` and `tabId`; their `layout` is relative to the section's grid. Write it with `jsonencode(...)`.
+	// List of collapsible widget groups. Widgets join one with `section_id` and `tab_id`; their `layout` is relative to the section's grid. Write it with `jsonencode(...)`.
 	Sections pulumi.StringPtrOutput `pulumi:"sections"`
 	// Tags for filtering the dashboard list.
 	Tags pulumi.StringArrayOutput `pulumi:"tags"`
-	// Default time range, e.g. `{ type = "relative", value = "12h" }` or `{ type = "absolute", startTime = "…", endTime = "…" }`. Defaults to the API's default when unset. Write it with `jsonencode(...)`.
+	// Default time range, e.g. `{ type = "relative", value = "12h" }` or `{ type = "absolute", start_time = "…", end_time = "…" }`. Defaults to the API's default when unset. Write it with `jsonencode(...)`.
 	TimeRange pulumi.StringOutput `pulumi:"timeRange"`
 	// List of dashboard variables. Write it with `jsonencode(...)`.
 	Variables pulumi.StringPtrOutput `pulumi:"variables"`
@@ -146,11 +146,11 @@ type dashboardState struct {
 	Name *string `pulumi:"name"`
 	// Auto-refresh interval: one of 0, 5, 10, 30, 60, 300 or 900. Unset means no auto-refresh.
 	RefreshIntervalSeconds *int `pulumi:"refreshIntervalSeconds"`
-	// List of collapsible widget groups. Widgets join one with `sectionId` and `tabId`; their `layout` is relative to the section's grid. Write it with `jsonencode(...)`.
+	// List of collapsible widget groups. Widgets join one with `section_id` and `tab_id`; their `layout` is relative to the section's grid. Write it with `jsonencode(...)`.
 	Sections *string `pulumi:"sections"`
 	// Tags for filtering the dashboard list.
 	Tags []string `pulumi:"tags"`
-	// Default time range, e.g. `{ type = "relative", value = "12h" }` or `{ type = "absolute", startTime = "…", endTime = "…" }`. Defaults to the API's default when unset. Write it with `jsonencode(...)`.
+	// Default time range, e.g. `{ type = "relative", value = "12h" }` or `{ type = "absolute", start_time = "…", end_time = "…" }`. Defaults to the API's default when unset. Write it with `jsonencode(...)`.
 	TimeRange *string `pulumi:"timeRange"`
 	// List of dashboard variables. Write it with `jsonencode(...)`.
 	Variables *string `pulumi:"variables"`
@@ -165,11 +165,11 @@ type DashboardState struct {
 	Name pulumi.StringPtrInput
 	// Auto-refresh interval: one of 0, 5, 10, 30, 60, 300 or 900. Unset means no auto-refresh.
 	RefreshIntervalSeconds pulumi.IntPtrInput
-	// List of collapsible widget groups. Widgets join one with `sectionId` and `tabId`; their `layout` is relative to the section's grid. Write it with `jsonencode(...)`.
+	// List of collapsible widget groups. Widgets join one with `section_id` and `tab_id`; their `layout` is relative to the section's grid. Write it with `jsonencode(...)`.
 	Sections pulumi.StringPtrInput
 	// Tags for filtering the dashboard list.
 	Tags pulumi.StringArrayInput
-	// Default time range, e.g. `{ type = "relative", value = "12h" }` or `{ type = "absolute", startTime = "…", endTime = "…" }`. Defaults to the API's default when unset. Write it with `jsonencode(...)`.
+	// Default time range, e.g. `{ type = "relative", value = "12h" }` or `{ type = "absolute", start_time = "…", end_time = "…" }`. Defaults to the API's default when unset. Write it with `jsonencode(...)`.
 	TimeRange pulumi.StringPtrInput
 	// List of dashboard variables. Write it with `jsonencode(...)`.
 	Variables pulumi.StringPtrInput
@@ -188,11 +188,11 @@ type dashboardArgs struct {
 	Name string `pulumi:"name"`
 	// Auto-refresh interval: one of 0, 5, 10, 30, 60, 300 or 900. Unset means no auto-refresh.
 	RefreshIntervalSeconds *int `pulumi:"refreshIntervalSeconds"`
-	// List of collapsible widget groups. Widgets join one with `sectionId` and `tabId`; their `layout` is relative to the section's grid. Write it with `jsonencode(...)`.
+	// List of collapsible widget groups. Widgets join one with `section_id` and `tab_id`; their `layout` is relative to the section's grid. Write it with `jsonencode(...)`.
 	Sections *string `pulumi:"sections"`
 	// Tags for filtering the dashboard list.
 	Tags []string `pulumi:"tags"`
-	// Default time range, e.g. `{ type = "relative", value = "12h" }` or `{ type = "absolute", startTime = "…", endTime = "…" }`. Defaults to the API's default when unset. Write it with `jsonencode(...)`.
+	// Default time range, e.g. `{ type = "relative", value = "12h" }` or `{ type = "absolute", start_time = "…", end_time = "…" }`. Defaults to the API's default when unset. Write it with `jsonencode(...)`.
 	TimeRange *string `pulumi:"timeRange"`
 	// List of dashboard variables. Write it with `jsonencode(...)`.
 	Variables *string `pulumi:"variables"`
@@ -208,11 +208,11 @@ type DashboardArgs struct {
 	Name pulumi.StringInput
 	// Auto-refresh interval: one of 0, 5, 10, 30, 60, 300 or 900. Unset means no auto-refresh.
 	RefreshIntervalSeconds pulumi.IntPtrInput
-	// List of collapsible widget groups. Widgets join one with `sectionId` and `tabId`; their `layout` is relative to the section's grid. Write it with `jsonencode(...)`.
+	// List of collapsible widget groups. Widgets join one with `section_id` and `tab_id`; their `layout` is relative to the section's grid. Write it with `jsonencode(...)`.
 	Sections pulumi.StringPtrInput
 	// Tags for filtering the dashboard list.
 	Tags pulumi.StringArrayInput
-	// Default time range, e.g. `{ type = "relative", value = "12h" }` or `{ type = "absolute", startTime = "…", endTime = "…" }`. Defaults to the API's default when unset. Write it with `jsonencode(...)`.
+	// Default time range, e.g. `{ type = "relative", value = "12h" }` or `{ type = "absolute", start_time = "…", end_time = "…" }`. Defaults to the API's default when unset. Write it with `jsonencode(...)`.
 	TimeRange pulumi.StringPtrInput
 	// List of dashboard variables. Write it with `jsonencode(...)`.
 	Variables pulumi.StringPtrInput
@@ -322,7 +322,7 @@ func (o DashboardOutput) RefreshIntervalSeconds() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Dashboard) pulumi.IntPtrOutput { return v.RefreshIntervalSeconds }).(pulumi.IntPtrOutput)
 }
 
-// List of collapsible widget groups. Widgets join one with `sectionId` and `tabId`; their `layout` is relative to the section's grid. Write it with `jsonencode(...)`.
+// List of collapsible widget groups. Widgets join one with `section_id` and `tab_id`; their `layout` is relative to the section's grid. Write it with `jsonencode(...)`.
 func (o DashboardOutput) Sections() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Dashboard) pulumi.StringPtrOutput { return v.Sections }).(pulumi.StringPtrOutput)
 }
@@ -332,7 +332,7 @@ func (o DashboardOutput) Tags() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Dashboard) pulumi.StringArrayOutput { return v.Tags }).(pulumi.StringArrayOutput)
 }
 
-// Default time range, e.g. `{ type = "relative", value = "12h" }` or `{ type = "absolute", startTime = "…", endTime = "…" }`. Defaults to the API's default when unset. Write it with `jsonencode(...)`.
+// Default time range, e.g. `{ type = "relative", value = "12h" }` or `{ type = "absolute", start_time = "…", end_time = "…" }`. Defaults to the API's default when unset. Write it with `jsonencode(...)`.
 func (o DashboardOutput) TimeRange() pulumi.StringOutput {
 	return o.ApplyT(func(v *Dashboard) pulumi.StringOutput { return v.TimeRange }).(pulumi.StringOutput)
 }
